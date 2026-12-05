@@ -1,0 +1,11 @@
+<%- include('partials/head') %>
+<%- include('partials/header') %>
+<section class="section error-page">
+  <div class="wrap">
+    <p class="eyebrow"><%= status %></p>
+    <h1><%= heading %></h1>
+    <p class="lead"><%= message %></p>
+    <p><a class="btn btn-primary" href="/"><%= t('nav_home') %></a> <a class="btn btn-ghost" href="/projects"><%= t('nav_projects') %></a></p>
+  </div>
+</section>
+<%- include('partials/footer') %>

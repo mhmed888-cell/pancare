@@ -1,0 +1,32 @@
+<%- include('partials/head') %>
+<%- include('partials/header') %>
+
+<div class="page-head">
+  <div class="wrap">
+    <nav class="crumbs" aria-label="breadcrumb"><a href="/"><%= t('nav_home') %></a><span>/</span><span><%= t('search') %></span></nav>
+    <h1><%= t('search') %></h1>
+    <form class="search-big" action="/search" method="get" role="search">
+      <input type="search" name="q" value="<%= q %>" placeholder="<%= t('search_placeholder') %>" aria-label="<%= t('search') %>">
+      <button class="btn btn-primary" type="submit"><%= t('search') %></button>
+    </form>
+  </div>
+</div>
+
+<section class="section">
+  <div class="wrap">
+    <p class="result-count"><%= total %> <%= t('results') %><% if (q) { %> — “<%= q %>”<% } %></p>
+    <% groups.forEach(function(g){ %>
+      <% if (g.items.length) { %>
+        <h2 class="group-title"><%= g.label %></h2>
+        <ul class="search-list">
+          <% g.items.forEach(function(i){ %>
+            <li><a href="<%= i.href %>"><strong><%= i.title %></strong><span><%= i.sub %></span></a></li>
+          <% }) %>
+        </ul>
+      <% } %>
+    <% }) %>
+    <% if (q && !total) { %><p class="empty"><%= t('no_results') %></p><% } %>
+  </div>
+</section>
+
+<%- include('partials/footer') %>

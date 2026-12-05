@@ -1,0 +1,37 @@
+<%- include('partials/head') %>
+<%- include('partials/header') %>
+
+<div class="page-head">
+  <div class="wrap">
+    <nav class="crumbs" aria-label="breadcrumb"><a href="/"><%= t('nav_home') %></a><span>/</span><span><%= t('nav_publications') %></span></nav>
+    <h1><%= t('publications_reports') %></h1>
+    <p class="lead"><%= t('publications_lead') %></p>
+  </div>
+</div>
+
+<section class="section">
+  <div class="wrap">
+    <div class="doc-grid">
+      <% reports.forEach(function(r){ %>
+        <article class="doc-card">
+          <span class="doc-type"><%= r.type_label %></span>
+          <h2><%= L(r,'title') %></h2>
+          <p><%= L(r,'description') %></p>
+          <p class="muted small"><%= r.date %> · <%= r.language %> · <%= r.size_label %></p>
+          <a class="btn btn-sm btn-primary" href="<%= r.file %>" download><%= t('download') %></a>
+        </article>
+      <% }) %>
+    </div>
+    <% if (!reports.length) { %><p class="empty"><%= t('no_results') %></p><% } %>
+
+    <div class="panel supplied-docs">
+      <h3><%= t('source_documents') %></h3>
+      <p class="muted"><%= t('source_documents_note') %></p>
+      <ul class="doc-list">
+        <% sourceDocs.forEach(function(d){ %><li><a href="<%= d.href %>" download><%= d.label %> <small><%= d.type %></small></a></li><% }) %>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<%- include('partials/footer') %>
