@@ -7,6 +7,11 @@
   if (!host || !dataEl || !window.L) return;
 
   var DATA = JSON.parse(dataEl.textContent || '{}');
+  var LABELS = DATA.labels || {};
+  var TYPE_LABELS = DATA.typeLabels || {};
+  function lbl(key, fallback) {
+    return LABELS[key] !== undefined && LABELS[key] !== '' ? LABELS[key] : fallback;
+  }
   var sites = DATA.sites || [];
   var localities = DATA.localities || [];
   var map = L.map(host, {
@@ -40,11 +45,11 @@
   legend.onAdd = function () {
     var div = L.DomUtil.create('div', 'map-legend');
     div.innerHTML =
-      '<strong>Sites</strong>' +
-      '<span><i class="lg lg-site"></i>Project site</span>' +
-      '<span><i class="lg lg-office"></i>State office</span>' +
-      '<span><i class="lg lg-health"></i>Health facility</span>' +
-      '<span><i class="lg lg-boundary"></i>Administrative boundary</span>';
+      '<strong>' + esc(lbl('legend_sites', 'Sites')) + '</strong>' +
+      '<span><i class="lg lg-site"></i>' + esc(lbl('legend_project', 'Project site')) + '</span>' +
+      '<span><i class="lg lg-office"></i>' + esc(lbl('legend_office', 'State office')) + '</span>' +
+      '<span><i class="lg lg-health"></i>' + esc(lbl('legend_health', 'Health facility')) + '</span>' +
+      '<span><i class="lg lg-boundary"></i>' + esc(lbl('legend_boundary', 'Administrative boundary')) + '</span>';
     return div;
   };
   legend.addTo(map);
@@ -64,10 +69,10 @@
         });
         showDetail({
           title: name,
-          subtitle: 'State · ADM1',
+          subtitle: lbl('state_adm1', 'State · ADM1'),
           rows: [
-            ['Project sites', inState.length],
-            ['Localities with presence', unique(inState.map(function (s) { return s.locality; })).length]
+            [lbl('legend_project', 'Project sites'), inState.length],
+            [lbl('localities_presence', 'Localities with presence'), unique(inState.map(function (s) { return s.locality; })).length]
           ],
           list: inState.slice(0, 8).map(function (s) {
             return { name: s.name, meta: s.type + ' · ' + (s.locality || '') };
@@ -100,7 +105,7 @@
       })
       .catch(function () {
         var note = document.querySelector('.map-note-float');
-        if (note) note.textContent = 'Administrative boundaries are temporarily unavailable. Site data remains accurate.';
+        if (note) note.textContent = lbl('boundary_unavailable', 'Administrative boundaries are temporarily unavailable. Site data remains accurate.');
       });
   }
 
@@ -175,13 +180,13 @@
   function siteDetail(s) {
     return {
       title: s.name,
-      subtitle: (s.type || '').replace(/_/g, ' ') + ' · ' + (s.state || ''),
+      subtitle: (TYPE_LABELS[s.type] || (s.type || '').replace(/_/g, ' ')) + ' · ' + (s.state || ''),
       rows: [
-        ['Locality', s.locality || '—'],
-        ['Sector', s.sector || '—'],
-        ['Project', s.project_title || '—'],
-        ['Coordinates', (s.lat).toFixed(4) + ', ' + (s.lng).toFixed(4)],
-        ['Last updated', s.updated || '—']
+        [lbl('locality', 'Locality'), s.locality || '—'],
+        [lbl('sector', 'Sector'), s.sector || '—'],
+        [lbl('project', 'Project'), s.project_title || '—'],
+        [lbl('coordinates', 'Coordinates'), (s.lat).toFixed(4) + ', ' + (s.lng).toFixed(4)],
+        [lbl('updated', 'Last updated'), s.updated || '—']
       ],
       body: s.notes || '',
       link: s.project_slug ? '/projects/' + s.project_slug : null
@@ -238,7 +243,8 @@
     if (!analyticsEl) return;
     var byState = {};
     list.forEach(function (s) {
-      byState[s.state || 'Unspecified'] = (byState[s.state || 'Unspecified'] || 0) + 1;
+      var key = s.state || lbl('unspecified', 'Unspecified');
+      byState[key] = (byState[key] || 0) + 1;
     });
     var entries = Object.keys(byState).map(function (k) {
       return [k, byState[k]];
@@ -331,7 +337,7 @@
         var btn = document.createElement('button');
         btn.type = 'button';
         btn.innerHTML = '<strong>' + esc(h.label) + '</strong><span>' +
-          esc(h.site ? [h.site.state, h.site.locality].filter(Boolean).join(' · ') : 'Locality · ' + h.locality.state) + '</span>';
+          esc(h.site ? [h.site.state, h.site.locality].filter(Boolean).join(' · ') : lbl('locality', 'Locality') + ' · ' + h.locality.state) + '</span>';
         btn.addEventListener('click', function () {
           resultsEl.hidden = true;
           if (h.site) {
@@ -350,8 +356,8 @@
             }
             showDetail({
               title: h.locality.name,
-              subtitle: 'Locality · ' + h.locality.state,
-              rows: [['Mapped sites', target.length]]
+              subtitle: lbl('locality', 'Locality') + ' · ' + h.locality.state,
+              rows: [[lbl('mapped_sites', 'Mapped sites'), target.length]]
             });
           }
         });
@@ -397,7 +403,7 @@
         }
         points = [];
       } else {
-        setHint('Click two or more points on the map to measure distance.');
+        setHint(lbl('measure_start', 'Click two or more points on the map to measure distance.'));
       }
     });
   }
@@ -409,7 +415,7 @@
     measureLine = L.polyline(points, { color: '#c2410c', weight: 3, dashArray: '6 6' }).addTo(map);
     var total = 0;
     for (var i = 1; i < points.length; i++) total += points[i - 1].distanceTo(points[i]);
-    setHint(points.length < 2 ? 'Add another point…' : 'Distance: ' + (total / 1000).toFixed(2) + ' km');
+    setHint(points.length < 2 ? lbl('measure_more', 'Add another point…') : lbl('measure_result', 'Distance') + ': ' + (total / 1000).toFixed(2) + ' km');
   });
 
   /* ------------------------------------------------------------ fullscreen */
@@ -433,20 +439,20 @@
   if (locateBtn) {
     locateBtn.addEventListener('click', function () {
       if (!navigator.geolocation) {
-        setHint('Geolocation is not available in this browser.');
+        setHint(lbl('geo_unsupported', 'Geolocation is not available in this browser.'));
         return;
       }
-      setHint('Locating…');
+      setHint(lbl('locating', 'Locating…'));
       navigator.geolocation.getCurrentPosition(function (pos) {
         var ll = [pos.coords.latitude, pos.coords.longitude];
         L.circleMarker(ll, { radius: 7, color: '#0f8f8f', fillColor: '#0f8f8f', fillOpacity: 0.9 })
           .addTo(map)
-          .bindPopup('Your location')
+          .bindPopup(lbl('my_location', 'Your location'))
           .openPopup();
         map.setView(ll, 9);
         setHint('');
       }, function () {
-        setHint('Location permission was denied or unavailable.');
+        setHint(lbl('geo_denied', 'Location permission was denied or unavailable.'));
       }, { enableHighAccuracy: true, timeout: 9000 });
     });
   }
