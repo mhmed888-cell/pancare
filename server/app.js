@@ -563,7 +563,7 @@ app.get('/admin/review', auth.requireRole('content_manager'), (req, res) => {
   });
 });
 
-app.post('/admin/review/:resource/:id/:decision', auth.checkCsrf, auth.requireRole('content_manager'), (req, res) => {
+app.post('/admin/review/:resource/:id/:decision', auth.checkCsrf, auth.requireRole('content_manager'), async (req, res) => {
   const { resource, id, decision } = req.params;
   const cfg = RESOURCES[resource];
   if (!cfg || !cfg.workflow) return res.status(404).send('Unknown resource');
@@ -571,16 +571,16 @@ app.post('/admin/review/:resource/:id/:decision', auth.checkCsrf, auth.requireRo
   if (!row) return res.status(404).send('Record not found');
   const reviewed = { reviewed_by: req.user.email, reviewed_at: new Date().toISOString() };
   if (decision === 'approve') {
-    store.update(resource, id, { ...reviewed, status: 'published', published: true, review_note: '' });
-    store.audit(req.user.email, 'approve', resource, id);
+    await store.update(resource, id, { ...reviewed, status: 'published', published: true, review_note: '' });
+    await store.audit(req.user.email, 'approve', resource, id);
   } else if (decision === 'reject') {
-    store.update(resource, id, {
+    await store.update(resource, id, {
       ...reviewed,
       status: 'draft',
       published: false,
       review_note: String((req.body && req.body.note) || '').slice(0, 500),
     });
-    store.audit(req.user.email, 'reject', resource, id);
+    await store.audit(req.user.email, 'reject', resource, id);
   } else {
     return res.status(400).send('Unknown decision');
   }
@@ -645,7 +645,7 @@ function coerce(cfg, body, existing) {
   return out;
 }
 
-app.post('/admin/:resource', auth.checkCsrf, (req, res, next) => {
+app.post('/admin/:resource', auth.checkCsrf, async (req, res, next) => {
   const resource = req.params.resource;
   const cfg = RESOURCES[resource];
   if (!cfg) return next();
@@ -669,8 +669,8 @@ app.post('/admin/:resource', auth.checkCsrf, (req, res, next) => {
       return res.status(403).render('admin/denied', { title: 'Access denied', needed: 'super_admin' });
     }
     const { password, ...rest } = data;
-    const user = auth.createUser({ ...rest, password: password || crypto.randomUUID() });
-    store.audit(req.user.email, 'create', resource, user.id);
+    const user = await auth.createUser({ ...rest, password: password || crypto.randomUUID() });
+    await store.audit(req.user.email, 'create', resource, user.id);
     return res.redirect('/admin/' + resource);
   }
   const row = { ...data };
@@ -683,12 +683,12 @@ app.post('/admin/:resource', auth.checkCsrf, (req, res, next) => {
   }
   if (resource === 'messages') row.read = false;
   if (RESOURCES[resource].workflow) applyReviewStatus(req, row, null);
-  const saved = store.insert(resource, row);
-  store.audit(req.user.email, 'create', resource, saved.id);
+  const saved = await store.insert(resource, row);
+  await store.audit(req.user.email, 'create', resource, saved.id);
   res.redirect('/admin/' + resource);
 });
 
-app.post('/admin/:resource/:id', auth.checkCsrf, (req, res, next) => {
+app.post('/admin/:resource/:id', auth.checkCsrf, async (req, res, next) => {
   const { resource, id } = req.params;
   const cfg = RESOURCES[resource];
   if (!cfg) return next();
@@ -702,18 +702,18 @@ app.post('/admin/:resource/:id', auth.checkCsrf, (req, res, next) => {
       return res.status(403).render('admin/denied', { title: 'Access denied', needed: 'super_admin' });
     }
     if (data.password) Object.assign(patch, auth.hashPassword(data.password));
-    store.update('users', id, patch);
-    store.audit(req.user.email, 'update', resource, id);
+    await store.update('users', id, patch);
+    await store.audit(req.user.email, 'update', resource, id);
     return res.redirect('/admin/' + resource);
   }
   if (RESOURCES[resource].workflow) applyReviewStatus(req, data, existing);
   if ((resource === 'projects' || resource === 'albums' || resource === 'news') && !data.slug) data.slug = existing.slug;
-  store.update(resource, id, data);
-  store.audit(req.user.email, 'update', resource, id);
+  await store.update(resource, id, data);
+  await store.audit(req.user.email, 'update', resource, id);
   res.redirect('/admin/' + resource);
 });
 
-app.post('/admin/:resource/:id/delete', auth.checkCsrf, (req, res, next) => {
+app.post('/admin/:resource/:id/delete', auth.checkCsrf, async (req, res, next) => {
   const { resource, id } = req.params;
   const cfg = RESOURCES[resource];
   if (!cfg) return next();
@@ -729,8 +729,8 @@ app.post('/admin/:resource/:id/delete', auth.checkCsrf, (req, res, next) => {
       return res.status(400).send('Cannot delete the last super admin.');
     }
   }
-  store.remove(resource, id);
-  store.audit(req.user.email, 'delete', resource, id);
+  await store.remove(resource, id);
+  await store.audit(req.user.email, 'delete', resource, id);
   res.redirect('/admin/' + resource);
 });
 
@@ -739,13 +739,13 @@ app.get('/admin/export.json', auth.requireRole('admin'), (req, res) => {
   res.json(store.snapshot());
 });
 
-app.post('/admin/import', auth.requireRole('admin'), auth.checkCsrf, upload.single('file'), (req, res) => {
+app.post('/admin/import', auth.requireRole('admin'), auth.checkCsrf, upload.single('file'), async (req, res) => {
   try {
     const raw = req.file ? req.file.buffer.toString('utf8') : (req.body && req.body.json) || '';
     const doc = JSON.parse(raw);
     if (!doc || typeof doc !== 'object') throw new Error('Invalid document');
-    store.replaceDocument(doc);
-    store.audit(req.user.email, 'import', 'document', '');
+    await store.replaceDocument(doc);
+    await store.audit(req.user.email, 'import', 'document', '');
     res.redirect('/admin');
   } catch (err) {
     res.status(400).send('Import failed: ' + esc(err.message));
@@ -756,7 +756,7 @@ app.get('/admin/settings', auth.requireRole('admin'), (req, res) => {
   res.render('admin/settings', { title: 'Settings', doc: store.load() });
 });
 
-app.post('/admin/settings', auth.requireRole('admin'), auth.checkCsrf, (req, res) => {
+app.post('/admin/settings', auth.requireRole('admin'), auth.checkCsrf, async (req, res) => {
   const doc = store.load();
   const org = doc.settings.org || {};
   ['name_en', 'name_ar', 'tagline_en', 'tagline_ar', 'hero_en', 'hero_ar', 'vision_en', 'vision_ar', 'mission_en', 'mission_ar'].forEach((k) => {
@@ -768,8 +768,8 @@ app.post('/admin/settings', auth.requireRole('admin'), auth.checkCsrf, (req, res
     if (req.body.phone) org.contact.phones = String(req.body.phone).split(',').map((s) => s.trim()).filter(Boolean);
   }
   doc.settings.org = org;
-  store.persist();
-  store.audit(req.user.email, 'update', 'settings', 'org');
+  await store.persist();
+  await store.audit(req.user.email, 'update', 'settings', 'org');
   res.redirect('/admin/settings?saved=1');
 });
 
