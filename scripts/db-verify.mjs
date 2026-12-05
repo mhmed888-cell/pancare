@@ -87,6 +87,16 @@ async function main() {
     const rlsOff = tables.rows.filter((r) => !r.rowsecurity).map((r) => r.tablename);
     check('row level security enabled on every table', rlsOff.length === 0, rlsOff.join(',') || 'all enabled');
 
+    const contentCols = await eng.run(
+      `select column_name from information_schema.columns where table_schema = current_schema() and table_name = 'content'`
+    );
+    const colNames = contentCols.rows.map((r) => r.column_name);
+    check(
+      'content table matches the adapter columns (owner tracking included)',
+      ['id', 'collection', 'data', 'status', 'published', 'created_by', 'created_at', 'updated_at'].every((c) => colNames.includes(c)),
+      colNames.join(',')
+    );
+
     const pol = await eng.run(
       `select count(*)::int as n from pg_policies where schemaname = current_schema()`
     );
@@ -134,6 +144,29 @@ async function main() {
     await eng.run(`select set_config('pancare.role', 'content_manager', false)`);
     const staffVisible = await eng.run(`select count(*)::int as n from content`);
     check('content manager sees drafts and published', staffVisible.rows[0].n === 2, `${staffVisible.rows[0].n} visible`);
+
+    // Editor: may read staff content, may not update or delete it. Counts are
+    // compared before/after so the assertion does not depend on rowCount.
+    await eng.run(`select set_config('pancare.role', 'editor', false)`);
+    await eng.run(`update content set status = 'published', published = true`);
+    const editorUpdate = await eng.run(
+      `select count(*) filter (where published)::int as published, count(*)::int as total from content`
+    );
+    check(
+      'editor cannot publish or update content (RLS)',
+      editorUpdate.rows[0].published === 1 && editorUpdate.rows[0].total === 2,
+      `published=${editorUpdate.rows[0].published} total=${editorUpdate.rows[0].total}`
+    );
+
+    await eng.run(`delete from content`);
+    const editorDelete = await eng.run(`select count(*)::int as n from content`);
+    check('editor cannot delete content (RLS)', editorDelete.rows[0].n === 2, `${editorDelete.rows[0].n} rows survive`);
+
+    // A content manager may delete: the policy permits the operation.
+    await eng.run(`select set_config('pancare.role', 'content_manager', false)`);
+    await eng.run(`delete from content where collection = 'news'`);
+    const managerDelete = await eng.run(`select count(*)::int as n from content`);
+    check('content manager can delete content', managerDelete.rows[0].n === 1, `${managerDelete.rows[0].n} rows left`);
 
     await eng.run(`reset role`);
 
