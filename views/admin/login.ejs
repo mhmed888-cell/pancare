@@ -1,0 +1,26 @@
+<%- include('../partials/head', { bodyClass: 'auth-page' }) %>
+<div class="auth-wrap">
+  <div class="auth-card">
+    <a class="brand auth-brand" href="/">
+      <img src="/media/logo-mark.png" alt="PANCARE" width="44" height="44">
+      <span class="brand-text"><strong>PANCARE</strong><small><%= L(org,'name') %></small></span>
+    </a>
+    <h1><%= t('admin_login') %></h1>
+    <p class="muted">Content management for the PANCARE institutional platform.</p>
+    <% if (error) { %><div class="alert alert-error" role="alert"><%= error %></div><% } %>
+    <form method="post" action="/admin/login" class="form">
+      <input type="hidden" name="next" value="<%= next %>">
+      <label><%= t('admin_email') %>
+        <input type="email" name="email" required autocomplete="username" autofocus>
+      </label>
+      <label><%= t('admin_password') %>
+        <input type="password" name="password" required autocomplete="current-password">
+      </label>
+      <button class="btn btn-primary btn-block" type="submit"><%= t('admin_login') %></button>
+    </form>
+    <p class="auth-foot"><a href="/">&larr; <%= t('nav_home') %></a></p>
+  </div>
+</div>
+<script src="/js/site.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,15 @@
+<%- include('../partials/head', { bodyClass: 'admin-page' }) %>
+<div class="adm-shell">
+  <%- include('nav') %>
+  <div class="adm-main">
+    <header class="adm-top"><h1>Access denied</h1></header>
+    <div class="card">
+      <p><%= t('admin_denied') %></p>
+      <p class="muted">Required role: <strong><%= needed %></strong></p>
+      <a class="btn" href="/admin">Back to dashboard</a>
+    </div>
+  </div>
+</div>
+<script src="/js/site.js" defer></script>
+</body>
+</html>

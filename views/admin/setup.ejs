@@ -1,0 +1,30 @@
+<%- include('../partials/head', { bodyClass: 'auth-page' }) %>
+<div class="auth-wrap">
+  <div class="auth-card">
+    <a class="brand auth-brand" href="/">
+      <img src="/media/logo-mark.png" alt="PANCARE" width="44" height="44">
+      <span class="brand-text"><strong>PANCARE</strong><small><%= L(org,'name') %></small></span>
+    </a>
+    <h1><%= t('admin_setup_title') %></h1>
+    <p class="muted"><%= t('admin_setup_lead') %></p>
+    <% if (error) { %><div class="alert alert-error" role="alert"><%= error %></div><% } %>
+    <form method="post" action="/admin/setup" class="form">
+      <label>Full name
+        <input type="text" name="name" required autocomplete="name" autofocus>
+      </label>
+      <label><%= t('admin_email') %>
+        <input type="email" name="email" required autocomplete="username">
+      </label>
+      <label><%= t('admin_password') %> <small class="muted">(min 8 characters)</small>
+        <input type="password" name="password" required minlength="8" autocomplete="new-password">
+      </label>
+      <label>Confirm password
+        <input type="password" name="confirm" required minlength="8" autocomplete="new-password">
+      </label>
+      <button class="btn btn-primary btn-block" type="submit">Create super administrator</button>
+    </form>
+  </div>
+</div>
+<script src="/js/site.js" defer></script>
+</body>
+</html>

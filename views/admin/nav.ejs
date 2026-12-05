@@ -1,0 +1,28 @@
+<aside class="adm-side">
+  <a class="adm-brand" href="/admin">
+    <img src="/media/logo-mark.png" alt="PANCARE" width="34" height="34">
+    <span>PANCARE<small><%= t('admin_dashboard') %></small></span>
+  </a>
+  <nav class="adm-nav" aria-label="<%= t('admin_dashboard') %>">
+    <a href="/admin" class="<%= path === '/admin' ? 'on' : '' %>"><%= t('admin_dashboard') %></a>
+    <% nav.forEach(function(item){ %>
+      <% if (!item.min || hasRole(item.min)) { %>
+        <a href="<%= item.href %>" class="<%= path.indexOf(item.href) === 0 ? 'on' : '' %>"><%= resourceLabels[item.key] || item.key %></a>
+      <% } %>
+    <% }) %>
+    <% if (hasRole('admin')) { %>
+      <a href="/admin/settings" class="<%= path === '/admin/settings' ? 'on' : '' %>">Settings</a>
+      <a href="/admin/audit" class="<%= path === '/admin/audit' ? 'on' : '' %>">Activity log</a>
+      <a href="/admin/export.json">Export JSON</a>
+    <% } %>
+    <a href="/" target="_blank" rel="noopener">View website &#8599;</a>
+  </nav>
+  <div class="adm-user">
+    <strong><%= user && user.name %></strong>
+    <span><%= roleLabels && roleLabels[user && user.role] ? roleLabels[user.role] : (user && user.role) %></span>
+    <form action="/admin/logout" method="post">
+      <input type="hidden" name="csrf" value="<%= csrfToken %>">
+      <button class="btn btn-sm btn-ghost" type="submit"><%= t('admin_logout') %></button>
+    </form>
+  </div>
+</aside>
