@@ -82,7 +82,8 @@ for (const route of ROUTES) {
       break;
     }
     names.add(m[1]);
-    MISSING.get(route.split('?')[0]).add(m[1]);
+    const key = route.split('?')[0];
+    if (MISSING.has(key)) MISSING.get(key).add(m[1]);
   }
   const final = await realFetch(route);
   console.log(
