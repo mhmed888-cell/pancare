@@ -471,6 +471,8 @@ html[dir="rtl"] .hero-bg::after {
   grid-template-columns: 1fr minmax(0, 3.2fr) 1fr; grid-template-rows: auto 1fr auto;
 }
 .lightbox.open { display: grid; }
+body.lb-open .lightbox { display: grid; }
+body.lb-open { overflow: hidden; }
 .lb-stage { grid-column: 1 / -1; grid-row: 2; display: grid; place-items: center; padding: 0 12px; min-height: 0; }
 .lb-stage img { max-width: 100%; max-height: 78vh; object-fit: contain; border-radius: 6px; box-shadow: var(--shadow-lg); }
 .lb-prev, .lb-next, .lb-close {
