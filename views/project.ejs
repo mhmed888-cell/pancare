@@ -1,0 +1,98 @@
+<%- include('partials/head') %>
+<%- include('partials/header') %>
+
+<div class="page-head">
+  <div class="wrap">
+    <nav class="crumbs" aria-label="breadcrumb"><a href="/"><%= t('nav_home') %></a><span>/</span><a href="/projects"><%= t('nav_projects') %></a><span>/</span><span><%= L(project,'title') %></span></nav>
+    <span class="badge <%= project.status === 'Completed' ? 'badge-done' : 'badge-live' %>"><%= project.status === 'Completed' ? t('status_completed') : t('status_ongoing') %></span>
+    <h1><%= L(project,'title') %></h1>
+    <p class="lead"><%= L(project,'summary') %></p>
+  </div>
+</div>
+
+<section class="section">
+  <div class="wrap grid-side">
+    <article>
+      <h2><%= t('overview') %></h2>
+      <p><%= L(project,'body') %></p>
+
+      <h3><%= t('objectives') %></h3>
+      <ul class="tick-list"><% (L(project,'objectives') || []).forEach(function(o){ %><li><%= o %></li><% }) %></ul>
+
+      <h3><%= t('activities') %></h3>
+      <ul class="tick-list"><% (L(project,'activities') || []).forEach(function(o){ %><li><%= o %></li><% }) %></ul>
+
+      <h3><%= t('results') %></h3>
+      <dl class="kv-list">
+        <% (project.results || []).forEach(function(r){ %><div><dt><%= L(r,'label') %></dt><dd><%= L(r,'value') %></dd></div><% }) %>
+      </dl>
+
+      <% if (project.indicators && project.indicators.length) { %>
+        <h3><%= t('indicators') %></h3>
+        <table class="data-table">
+          <thead><tr><th><%= t('indicator') %></th><th><%= t('target') %></th><th><%= t('achieved') %></th></tr></thead>
+          <tbody>
+            <% project.indicators.forEach(function(i){ %>
+              <tr><td><%= L(i,'label') %></td><td dir="ltr"><%= i.target %></td><td dir="ltr"><%= i.achieved %></td></tr>
+            <% }) %>
+          </tbody>
+        </table>
+      <% } %>
+
+      <% if (locations.length) { %>
+        <h3><%= t('locations') %></h3>
+        <div id="projectMap" class="map-canvas" role="application" aria-label="<%= t('locations') %>" data-locations='<%- JSON.stringify(locations.map(function(l){ return { id: l.id, name: L(l,'name'), lat: l.lat, lng: l.lng, type: l.type, state: l.state }; })) %>'></div>
+        <p class="map-note"><%= t('attribution') %></p>
+        <ul class="tick-list">
+          <% locations.forEach(function(l){ %><li><a href="/gis?focus=<%= l.id %>"><%= L(l,'name') %></a> — <%= l.state %> (<%= l.type %>)</li><% }) %>
+        </ul>
+      <% } %>
+
+      <% if (images.length) { %>
+        <h3><%= t('nav_gallery') %></h3>
+        <div class="thumb-grid">
+          <% images.forEach(function(img){ %>
+            <a href="/gallery/<%= img.album_slug %>?image=<%= img.id %>"><img src="<%= img.src %>" alt="<%= L(img,'caption') %>" loading="lazy" decoding="async"></a>
+          <% }) %>
+        </div>
+      <% } %>
+
+      <% if (stories.length) { %>
+        <h3><%= t('success_stories') %></h3>
+        <ul class="side-list">
+          <% stories.forEach(function(s){ %><li><a href="/stories/<%= s.slug %>"><strong><%= L(s,'title') %></strong><span><%= s.date %></span></a></li><% }) %>
+        </ul>
+      <% } %>
+    </article>
+
+    <aside>
+      <div class="panel">
+        <h3><%= t('fact_sheet') %></h3>
+        <dl class="kv-list kv-tight">
+          <div><dt><%= t('donor') %></dt><dd><%= project.donor %></dd></div>
+          <% if (project.partner) { %><div><dt><%= t('implementing_partner') %></dt><dd><%= project.partner %></dd></div><% } %>
+          <div><dt><%= t('sector') %></dt><dd><% if (sector) { %><a href="/sectors/<%= sector.slug %>"><%= L(sector,'title') %></a><% } %></dd></div>
+          <div><dt><%= t('budget') %></dt><dd dir="ltr">$<%= Number(project.budget).toLocaleString('en-US') %></dd></div>
+          <div><dt><%= t('beneficiaries') %></dt><dd dir="ltr"><%= Number(project.beneficiaries).toLocaleString('en-US') %></dd></div>
+          <div><dt><%= t('period') %></dt><dd dir="ltr"><%= project.start %> – <%= project.end %></dd></div>
+          <div><dt><%= t('status') %></dt><dd><%= project.status === 'Completed' ? t('status_completed') : t('status_ongoing') %></dd></div>
+        </dl>
+        <a class="btn btn-sm" href="/gis?project=<%= project.slug %>"><%= t('view_on_map') %></a>
+      </div>
+      <% if (project.docs && project.docs.length) { %>
+        <div class="panel">
+          <h3><%= t('documents') %></h3>
+          <ul class="doc-list">
+            <% project.docs.forEach(function(d){ %><li><a href="<%= d.href %>" download><%= L(d,'title') %> <small><%= d.type %></small></a></li><% }) %>
+          </ul>
+        </div>
+      <% } %>
+      <div class="panel">
+        <h3><%= t('share') %></h3>
+        <button class="btn btn-sm btn-ghost" type="button" data-copy="<%= canonical %>"><%= t('copy_link') %></button>
+      </div>
+    </aside>
+  </div>
+</section>
+
+<%- include('partials/footer', { pageScript: '/js/project-map.js', extraCss: 'https://unpkg.com/leaflet@1.9.4/dist/leaflet.css' }) %>

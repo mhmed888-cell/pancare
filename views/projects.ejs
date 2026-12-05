@@ -1,0 +1,75 @@
+<%- include('partials/head') %>
+<%- include('partials/header') %>
+
+<div class="page-head">
+  <div class="wrap">
+    <nav class="crumbs" aria-label="breadcrumb"><a href="/"><%= t('nav_home') %></a><span>/</span><span><%= t('nav_projects') %></span></nav>
+    <h1><%= t('projects_portfolio') %></h1>
+    <p class="lead"><%= t('projects_lead') %></p>
+  </div>
+</div>
+
+<section class="section">
+  <div class="wrap">
+    <form class="filter-bar" method="get" action="/projects" role="search">
+      <label><span><%= t('donor') %></span>
+        <select name="donor">
+          <option value=""><%= t('all') %></option>
+          <% donors.forEach(function(d){ %><option value="<%= d %>" <%= query.donor === d ? 'selected' : '' %>><%= d %></option><% }) %>
+        </select>
+      </label>
+      <label><span><%= t('sector') %></span>
+        <select name="sector">
+          <option value=""><%= t('all') %></option>
+          <% sectors.forEach(function(s){ %><option value="<%= s.slug %>" <%= query.sector === s.slug ? 'selected' : '' %>><%= L(s,'title') %></option><% }) %>
+        </select>
+      </label>
+      <label><span><%= t('status') %></span>
+        <select name="status">
+          <option value=""><%= t('all') %></option>
+          <option value="Ongoing" <%= query.status === 'Ongoing' ? 'selected' : '' %>><%= t('status_ongoing') %></option>
+          <option value="Completed" <%= query.status === 'Completed' ? 'selected' : '' %>><%= t('status_completed') %></option>
+        </select>
+      </label>
+      <label class="grow"><span><%= t('search') %></span>
+        <input type="search" name="q" value="<%= query.q || '' %>" placeholder="<%= t('search_placeholder') %>">
+      </label>
+      <button class="btn btn-primary" type="submit"><%= t('filter') %></button>
+      <a class="btn btn-ghost" href="/projects"><%= t('reset') %></a>
+    </form>
+
+    <p class="result-count"><%= projects.length %> <%= t('results') %></p>
+
+    <div class="table-wrap">
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th><%= t('project') %></th>
+            <th><%= t('donor') %></th>
+            <th><%= t('budget') %></th>
+            <th><%= t('beneficiaries') %></th>
+            <th><%= t('period') %></th>
+            <th><%= t('status') %></th>
+            <th></th>
+          </tr>
+        </thead>
+        <tbody>
+          <% projects.forEach(function(p){ %>
+            <tr>
+              <td><a href="/projects/<%= p.slug %>"><%= L(p,'title') %></a><% if (p.location_names && p.location_names.length) { %><br><small class="muted"><%= p.location_names.join(' · ') %></small><% } %></td>
+              <td><%= p.donor %></td>
+              <td dir="ltr">$<%= Number(p.budget).toLocaleString('en-US') %></td>
+              <td dir="ltr"><%= Number(p.beneficiaries).toLocaleString('en-US') %></td>
+              <td dir="ltr"><%= p.start %> – <%= p.end %></td>
+              <td><span class="badge <%= p.status === 'Completed' ? 'badge-done' : 'badge-live' %>"><%= p.status === 'Completed' ? t('status_completed') : t('status_ongoing') %></span></td>
+              <td><a class="link-arrow" href="/projects/<%= p.slug %>"><%= t('details') %></a></td>
+            </tr>
+          <% }) %>
+        </tbody>
+      </table>
+    </div>
+    <% if (!projects.length) { %><p class="empty"><%= t('no_results') %></p><% } %>
+  </div>
+</section>
+
+<%- include('partials/footer') %>

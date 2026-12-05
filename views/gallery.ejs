@@ -1,0 +1,32 @@
+<%- include('partials/head') %>
+<%- include('partials/header') %>
+
+<div class="page-head">
+  <div class="wrap">
+    <nav class="crumbs" aria-label="breadcrumb"><a href="/"><%= t('nav_home') %></a><span>/</span><span><%= t('nav_gallery') %></span></nav>
+    <h1><%= t('media_gallery') %></h1>
+    <p class="lead"><%= t('gallery_lead') %></p>
+  </div>
+</div>
+
+<section class="section">
+  <div class="wrap">
+    <div class="album-grid">
+      <% albums.forEach(function(a){ %>
+        <a class="album-card" href="/gallery/<%= a.slug %>">
+          <span class="album-cover">
+            <% if (a.cover) { %><img src="<%= a.cover %>" alt="<%= L(a,'title') %>" loading="lazy" decoding="async"><% } %>
+          </span>
+          <span class="album-body">
+            <strong><%= L(a,'title') %></strong>
+            <small><%= a.count %> <%= t('photos') %> · <%= L(a,'sector_label') %></small>
+            <span><%= L(a,'description') %></span>
+          </span>
+        </a>
+      <% }) %>
+    </div>
+    <% if (!albums.length) { %><p class="empty"><%= t('no_results') %></p><% } %>
+  </div>
+</section>
+
+<%- include('partials/footer') %>

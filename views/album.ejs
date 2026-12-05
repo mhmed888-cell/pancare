@@ -1,0 +1,59 @@
+<%- include('partials/head') %>
+<%- include('partials/header') %>
+
+<div class="page-head">
+  <div class="wrap">
+    <nav class="crumbs" aria-label="breadcrumb"><a href="/"><%= t('nav_home') %></a><span>/</span><a href="/gallery"><%= t('nav_gallery') %></a><span>/</span><span><%= L(album,'title') %></span></nav>
+    <h1><%= L(album,'title') %></h1>
+    <p class="lead"><%= L(album,'description') %></p>
+  </div>
+</div>
+
+<section class="section">
+  <div class="wrap">
+    <div class="gallery-toolbar">
+      <div class="chips">
+        <% filters.forEach(function(f){ %>
+          <a class="chip <%= f.active ? 'active' : '' %>" href="<%= f.href %>"><%= f.label %></a>
+        <% }) %>
+      </div>
+      <span class="result-count"><%= images.length %> <%= t('photos') %></span>
+    </div>
+
+    <div class="masonry masonry-lg" id="galleryGrid">
+      <% images.forEach(function(img, i){ %>
+        <button class="tile" type="button"
+          data-src="<%= img.full || img.src %>"
+          data-caption="<%= L(img,'caption') %>"
+          data-desc="<%= L(img,'description') %>"
+          data-activity="<%= L(img,'activity') %>"
+          data-location="<%= L(img,'location') %>"
+          data-date="<%= img.date || '' %>"
+          data-sector="<%= L(img,'sector_label') %>"
+          data-project="<%= img.project_title || '' %>"
+          data-index="<%= i %>">
+          <img src="<%= img.src %>" alt="<%= L(img,'caption') %>" loading="<%= i < 4 ? 'eager' : 'lazy' %>" decoding="async">
+          <span class="tile-cap"><%= L(img,'caption') %></span>
+        </button>
+      <% }) %>
+    </div>
+    <% if (!images.length) { %><p class="empty"><%= t('no_results') %></p><% } %>
+  </div>
+</section>
+
+<div class="lightbox" id="lightbox" hidden role="dialog" aria-modal="true" aria-label="<%= t('image_viewer') %>">
+  <button class="lb-close" id="lbClose" type="button" aria-label="<%= t('close') %>">&times;</button>
+  <button class="lb-nav lb-prev" id="lbPrev" type="button" aria-label="<%= t('previous') %>">&#8249;</button>
+  <figure class="lb-stage">
+    <img id="lbImage" src="" alt="">
+    <figcaption>
+      <strong id="lbCaption"></strong>
+      <p id="lbDesc"></p>
+      <dl class="kv-list kv-tight" id="lbMeta"></dl>
+      <span class="lb-counter" id="lbCounter"></span>
+    </figcaption>
+  </figure>
+  <button class="lb-nav lb-next" id="lbNext" type="button" aria-label="<%= t('next') %>">&#8250;</button>
+</div>
+
+<%- include('partials/footer', { pageScript: '/js/gallery.js' }) %>
