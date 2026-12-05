@@ -89,8 +89,12 @@ module.exports = function registerPublicRoutes(app, ctx) {
     });
   }
 
+  function albumPhotos(a, imgs) {
+    return imgs.filter((i) => i.album === a.slug || i.album === a.id);
+  }
+
   function decoAlbum(a, L, imgs) {
-    const photos = imgs.filter((i) => i.album === a.slug);
+    const photos = albumPhotos(a, imgs);
     return Object.assign({}, a, {
       title: L(a, 'title'),
       description: L(a, 'desc'),
@@ -438,7 +442,7 @@ module.exports = function registerPublicRoutes(app, ctx) {
     if (!album) return next();
     const L = res.locals.L;
     const imgs = allImages().map((i) => decoImage(i, L));
-    const inAlbum = imgs.filter((i) => i.album === album.slug);
+    const inAlbum = albumPhotos(album, imgs);
     const states = [...new Set(inAlbum.map((i) => i.state).filter(Boolean))];
     const sectorSlugs = [...new Set(inAlbum.map((i) => i.sector).filter(Boolean))];
 
