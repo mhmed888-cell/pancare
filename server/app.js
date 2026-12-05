@@ -618,6 +618,23 @@ function canEdit(req, resource) {
   return auth.hasRole(req.user, RESOURCES[resource].min);
 }
 
+/**
+ * Keep relations intact when a parent record is deleted: child rows stop
+ * pointing at an id or slug that no longer exists (images/locations/news/
+ * reports reference a project or album by id or slug).
+ */
+const REF_FIELD = { projects: 'project', albums: 'album' };
+async function detachReferences(resource, row) {
+  const field = REF_FIELD[resource];
+  if (!field || !row) return;
+  const keys = [row.id, row.slug].filter(Boolean);
+  for (const collection of ['images', 'locations', 'news', 'reports']) {
+    for (const child of store.all(collection)) {
+      if (keys.includes(child[field])) await store.update(collection, child.id, { [field]: '' });
+    }
+  }
+}
+
 app.get('/admin/:resource', (req, res, next) => {
   const resource = req.params.resource;
   const cfg = RESOURCES[resource];
@@ -697,7 +714,12 @@ app.post('/admin/:resource', auth.checkCsrf, async (req, res, next) => {
     if (!row.state_ar) row.state_ar = row.state;
   }
   if (resource === 'messages') row.read = false;
-  if (RESOURCES[resource].workflow) applyReviewStatus(req, row, null);
+  if (RESOURCES[resource].workflow) {
+    // Ownership: the record remembers its author so only the owner may submit a
+    // draft for review; managers can review anyone's work.
+    row.created_by = req.user.email;
+    applyReviewStatus(req, row, null);
+  }
   const saved = await store.insert(resource, row);
   await store.audit(req.user.email, 'create', resource, saved.id);
   res.redirect('/admin/' + resource);
@@ -721,7 +743,14 @@ app.post('/admin/:resource/:id', auth.checkCsrf, async (req, res, next) => {
     await store.audit(req.user.email, 'update', resource, id);
     return res.redirect('/admin/' + resource);
   }
-  if (RESOURCES[resource].workflow) applyReviewStatus(req, data, existing);
+  if (RESOURCES[resource].workflow) {
+    const isManager = auth.hasRole(req.user, 'content_manager');
+    const wantsReview = data.status === 'pending' && existing.status !== 'pending';
+    if (!isManager && existing.created_by && existing.created_by !== req.user.email && wantsReview) {
+      return res.status(403).render('admin/denied', { title: 'Access denied', needed: 'content_manager' });
+    }
+    applyReviewStatus(req, data, existing);
+  }
   if ((resource === 'projects' || resource === 'albums' || resource === 'news') && !data.slug) data.slug = existing.slug;
   await store.update(resource, id, data);
   await store.audit(req.user.email, 'update', resource, id);
@@ -744,7 +773,9 @@ app.post('/admin/:resource/:id/delete', auth.checkCsrf, async (req, res, next) =
       return res.status(400).send('Cannot delete the last super admin.');
     }
   }
+  const doomed = store.get(resource, id);
   await store.remove(resource, id);
+  await detachReferences(resource, doomed);
   await store.audit(req.user.email, 'delete', resource, id);
   res.redirect('/admin/' + resource);
 });
