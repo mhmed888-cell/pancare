@@ -21,6 +21,9 @@ const COLLECTIONS = [
   'partners', 'locations', 'users', 'messages', 'audit',
 ];
 
+// Collections that go through the draft -> pending -> published review workflow.
+const CONTENT_COLLECTIONS = ['projects', 'albums', 'images', 'news', 'reports', 'partners', 'locations'];
+
 let cache = null;
 
 function emptyDoc() {
@@ -33,6 +36,14 @@ function normalize(doc) {
   if (!doc || typeof doc !== 'object') doc = emptyDoc();
   for (const c of COLLECTIONS) if (!Array.isArray(doc[c])) doc[c] = [];
   if (!doc.settings || typeof doc.settings !== 'object') doc.settings = {};
+  // Legacy records only carried a `published` flag; give them a review status.
+  for (const c of CONTENT_COLLECTIONS) {
+    for (const row of doc[c]) {
+      if (!row || typeof row !== 'object') continue;
+      if (!row.status) row.status = row.published === false ? 'draft' : 'published';
+      row.published = row.status === 'published';
+    }
+  }
   return doc;
 }
 
@@ -127,6 +138,7 @@ module.exports = {
   DATA_DIR,
   UPLOAD_DIR,
   COLLECTIONS,
+  CONTENT_COLLECTIONS,
   load,
   persist,
   all,
