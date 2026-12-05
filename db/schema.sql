@@ -200,4 +200,14 @@ create index if not exists app_sessions_expires_idx on app_sessions (expires_at)
 
 alter table app_sessions enable row level security;
 -- No policies: only the privileged server role may read session tokens.
-revoke all on app_sessions from anon, authenticated;
+-- Supabase exposes the anon/authenticated roles; revoke from them when present.
+do $$
+begin
+  if exists (select 1 from pg_roles where rolname = 'anon') then
+    execute 'revoke all on app_sessions from anon';
+  end if;
+  if exists (select 1 from pg_roles where rolname = 'authenticated') then
+    execute 'revoke all on app_sessions from authenticated';
+  end if;
+end
+$$;
