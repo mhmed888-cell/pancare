@@ -1,14 +1,20 @@
 'use strict';
 /**
- * Content store: a single JSON document persisted atomically on the server.
- * Seed content ships with the repository (data/seed.json); CMS edits are written
- * to data/content.json. On hosting plans without a persistent disk the runtime
- * file is recreated from the seed on redeploy, which is why the CMS exposes a
- * full JSON export/import.
+ * Content store with two backends:
+ *
+ *  - PostgreSQL (when DATABASE_URL is set): rows live in the tables created by
+ *    db/schema.sql and are hydrated into an in-memory cache at boot, so reads
+ *    stay synchronous for the EJS views while every write is persisted.
+ *  - JSON document (fallback): data/content.json, seeded from data/seed.json.
+ *    This keeps the site runnable without a database, but the file lives on the
+ *    container filesystem and is lost on redeploy when no disk is attached.
+ *
+ * Reads are synchronous in both modes. Writes are async and must be awaited.
  */
 const fs = require('fs');
 const path = require('path');
 const crypto = require('crypto');
+const db = require('./db');
 
 const ROOT = path.join(__dirname, '..');
 const DATA_DIR = process.env.DATA_DIR || path.join(ROOT, 'data');
@@ -25,6 +31,7 @@ const COLLECTIONS = [
 const CONTENT_COLLECTIONS = ['projects', 'albums', 'images', 'news', 'reports', 'partners', 'locations'];
 
 let cache = null;
+let hydrated = false;
 
 function emptyDoc() {
   const doc = { version: 1, updated_at: new Date().toISOString(), settings: {} };
@@ -49,6 +56,12 @@ function normalize(doc) {
 
 function load() {
   if (cache) return cache;
+  if (db.enabled) {
+    // The server awaits ready() before listening; this is a safety net.
+    console.warn('[store] content requested before the database finished hydrating');
+    cache = emptyDoc();
+    return cache;
+  }
   fs.mkdirSync(DATA_DIR, { recursive: true });
   let raw = null;
   if (fs.existsSync(FILE)) raw = fs.readFileSync(FILE, 'utf8');
@@ -62,13 +75,42 @@ function load() {
   return cache;
 }
 
+/** Hydrate the cache from the active backend. Must run before the server listens. */
+async function ready() {
+  if (hydrated) return cache;
+  if (db.enabled) {
+    await db.ensureSchema();
+    cache = normalize(await db.loadDocument());
+    // First boot on an empty database: import the shipped seed content.
+    const hasContent = CONTENT_COLLECTIONS.some((c) => (cache[c] || []).length > 0);
+    if (!hasContent && fs.existsSync(SEED)) {
+      const seed = normalize(JSON.parse(fs.readFileSync(SEED, 'utf8')));
+      await db.replaceDocument(seed);
+      cache = normalize(await db.loadDocument());
+      console.log('[store] seeded the empty database from data/seed.json');
+    }
+    hydrated = true;
+    console.log('[store] backend: PostgreSQL');
+    return cache;
+  }
+  load();
+  hydrated = true;
+  console.log('[store] backend: JSON file', FILE);
+  return cache;
+}
+
 function persist() {
+  if (db.enabled) {
+    const settings = load().settings || {};
+    return Promise.all(Object.keys(settings).map((key) => db.saveSetting(key, settings[key]))).then(() => true);
+  }
   const doc = load();
   doc.updated_at = new Date().toISOString();
   const tmp = FILE + '.' + process.pid + '.tmp';
   fs.mkdirSync(DATA_DIR, { recursive: true });
   fs.writeFileSync(tmp, JSON.stringify(doc, null, 1), 'utf8');
   fs.renameSync(tmp, FILE);
+  return Promise.resolve(true);
 }
 
 function all(collection) {
@@ -83,35 +125,51 @@ function findBy(collection, field, value) {
   return all(collection).find((row) => row[field] === value) || null;
 }
 
-function insert(collection, doc) {
+async function insert(collection, doc) {
   const row = { ...doc };
   row.id = row.id || crypto.randomUUID();
   row.created_at = row.created_at || new Date().toISOString();
   row.updated_at = row.created_at;
+  if (db.enabled) {
+    if (collection === 'users') await db.saveUser(row);
+    else if (collection === 'messages') await db.saveMessage(row);
+    else await db.saveContent(collection, row);
+  }
   load()[collection].push(row);
-  persist();
+  if (!db.enabled) persist();
   return row;
 }
 
-function update(collection, id, patch) {
+async function update(collection, id, patch) {
   const row = get(collection, id);
   if (!row) return null;
   Object.assign(row, patch, { id: row.id, updated_at: new Date().toISOString() });
-  persist();
+  if (db.enabled) {
+    if (collection === 'users') await db.saveUser(row);
+    else if (collection === 'messages') await db.saveMessage(row);
+    else await db.saveContent(collection, row);
+  }
+  if (!db.enabled) persist();
   return row;
 }
 
-function remove(collection, id) {
+async function remove(collection, id) {
   const list = load()[collection];
   const i = list.findIndex((row) => row.id === id);
   if (i === -1) return false;
+  if (db.enabled) {
+    if (collection === 'users') await db.deleteUser(id);
+    else if (collection === 'messages') await db.deleteMessage(id);
+    else await db.deleteContent(collection, id);
+  }
   list.splice(i, 1);
-  persist();
+  if (!db.enabled) persist();
   return true;
 }
 
-function replaceDocument(doc) {
+async function replaceDocument(doc) {
   cache = normalize(doc);
+  if (db.enabled) await db.replaceDocument(cache);
   persist();
   return cache;
 }
@@ -120,18 +178,21 @@ function snapshot() {
   return JSON.parse(JSON.stringify(load()));
 }
 
-function audit(user, action, collection, item) {
-  const list = load().audit;
-  list.push({
+async function audit(user, action, collection, item) {
+  const entry = {
     id: crypto.randomUUID(),
     user: user || 'system',
     action,
     collection,
     item: item || '',
     at: new Date().toISOString(),
-  });
-  if (list.length > 500) list.splice(0, list.length - 500);
-  persist();
+  };
+  const list = load().audit;
+  list.unshift(entry);
+  if (list.length > 500) list.splice(500);
+  if (db.enabled) await db.saveAudit(entry);
+  else persist();
+  return entry;
 }
 
 module.exports = {
@@ -139,6 +200,8 @@ module.exports = {
   UPLOAD_DIR,
   COLLECTIONS,
   CONTENT_COLLECTIONS,
+  backend: db.enabled ? 'postgres' : 'json',
+  ready,
   load,
   persist,
   all,
@@ -150,4 +213,6 @@ module.exports = {
   replaceDocument,
   snapshot,
   audit,
+  health: db.health,
+  db,
 };
