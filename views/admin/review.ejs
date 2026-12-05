@@ -1,0 +1,64 @@
+<%- include('../partials/head', { bodyClass: 'admin-page' }) %>
+<div class="adm-shell">
+  <%- include('nav') %>
+  <div class="adm-main">
+    <header class="adm-top">
+      <div>
+        <h1><%= resourceLabels.review %></h1>
+        <p class="muted"><%= total %> record<%= total === 1 ? '' : 's' %> awaiting review</p>
+      </div>
+      <div class="adm-top-actions">
+        <a class="btn btn-sm" href="/admin">Dashboard</a>
+      </div>
+    </header>
+
+    <% if (!total) { %>
+      <div class="card">
+        <p class="muted">Nothing is waiting for review. Editors submit content here when they request publication.</p>
+      </div>
+    <% } else { %>
+      <% groups.forEach(function(group){ %>
+        <section class="card">
+          <h2><%= group.label %> <span class="pill pill-on"><%= group.rows.length %></span></h2>
+          <div class="table-wrap">
+            <table class="adm-table">
+              <thead>
+                <tr>
+                  <th>Title</th>
+                  <th>Submitted by</th>
+                  <th>Submitted at</th>
+                  <th class="ta-end">Decision</th>
+                </tr>
+              </thead>
+              <tbody>
+                <% group.rows.forEach(function(row){ %>
+                  <tr>
+                    <td>
+                      <a href="/admin/<%= group.key %>/<%= row.id %>/edit"><%= row.title_en || row.name_en || row.name || row.title_ar || row.id %></a>
+                    </td>
+                    <td><%= row.submitted_by || '—' %></td>
+                    <td class="mono"><%= row.submitted_at ? String(row.submitted_at).slice(0, 16).replace('T', ' ') : '—' %></td>
+                    <td class="ta-end row-actions">
+                      <form action="/admin/review/<%= group.key %>/<%= row.id %>/approve" method="post" class="inline">
+                        <input type="hidden" name="csrf" value="<%= csrfToken %>">
+                        <button class="btn btn-xs btn-primary" type="submit">Approve &amp; publish</button>
+                      </form>
+                      <form action="/admin/review/<%= group.key %>/<%= row.id %>/reject" method="post" class="inline" data-confirm="Return this record to draft?">
+                        <input type="hidden" name="csrf" value="<%= csrfToken %>">
+                        <input type="hidden" name="note" value="Returned to draft for revision">
+                        <button class="btn btn-xs btn-danger" type="submit">Reject</button>
+                      </form>
+                    </td>
+                  </tr>
+                <% }) %>
+              </tbody>
+            </table>
+          </div>
+        </section>
+      <% }) %>
+    <% } %>
+  </div>
+</div>
+<script src="/js/site.js" defer></script>
+</body>
+</html>
