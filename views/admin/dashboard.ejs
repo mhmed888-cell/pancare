@@ -14,7 +14,8 @@
     </header>
 
     <div class="adm-stats">
-      <% [['projects', counts.projects, 'Projects'], ['images', counts.images, 'Images'], ['albums', counts.albums, 'Albums'], ['news', counts.news, 'News & stories'], ['locations', counts.locations, 'GIS locations'], ['partners', counts.partners, 'Partners'], ['reports', counts.reports, 'Publications'], ['messages', counts.messages, 'Messages']].forEach(function(c){ %>
+      <% [['projects', counts.projects, 'Projects'], ['images', counts.images, 'Images'], ['albums', counts.albums, 'Albums'], ['news', counts.news, 'News & stories'], ['locations', counts.locations, 'GIS locations'], ['partners', counts.partners, 'Partners'], ['reports', counts.reports, 'Publications'], ['messages', counts.messages, 'Messages'], ['review', counts.pending, 'Awaiting review']].forEach(function(c){ %>
+        <% if (c[0] === 'review' && !hasRole('content_manager')) return; %>
         <a class="adm-stat" href="/admin/<%= c[0] %>">
           <span class="n"><%= c[1] %></span>
           <span class="l"><%= c[2] %></span>
@@ -31,6 +32,7 @@
           <li><span>GIS sites</span><strong><%= stats.sites %></strong></li>
           <li><span>State offices</span><strong><%= stats.offices %></strong></li>
           <li><span>Drafts</span><strong><%= counts.drafts %></strong></li>
+          <% if (hasRole('content_manager')) { %><li><span>Awaiting review</span><strong><%= counts.pending %></strong></li><% } %>
           <li><span>Unread messages</span><strong><%= counts.unread %></strong></li>
         </ul>
       </section>
