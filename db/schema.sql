@@ -177,3 +177,19 @@ drop policy if exists settings_manager_write on app_settings;
 create policy settings_manager_write on app_settings for all
   using (pancare_role() in ('content_manager', 'admin', 'super_admin'))
   with check (pancare_role() in ('content_manager', 'admin', 'super_admin'));
+
+-- ------------------------------------------------------------------- sessions
+-- Durable CMS sessions: sign-in survives a restart or a second instance.
+create table if not exists app_sessions (
+  token       text primary key,
+  user_id     uuid not null,
+  role        text not null,
+  csrf        text not null,
+  expires_at  timestamptz not null,
+  created_at  timestamptz not null default now()
+);
+create index if not exists app_sessions_expires_idx on app_sessions (expires_at);
+
+alter table app_sessions enable row level security;
+-- No policies: only the privileged server role may read session tokens.
+revoke all on app_sessions from anon, authenticated;
