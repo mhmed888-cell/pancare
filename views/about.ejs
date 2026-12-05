@@ -1,0 +1,79 @@
+<%- include('partials/head') %>
+<%- include('partials/header') %>
+
+<div class="page-head">
+  <div class="wrap">
+    <nav class="crumbs" aria-label="breadcrumb"><a href="/"><%= t('nav_home') %></a><span>/</span><span><%= t('nav_about') %></span></nav>
+    <h1><%= t('about_pancare') %></h1>
+    <p class="lead"><%= L(org,'intro') %></p>
+  </div>
+</div>
+
+<section class="section">
+  <div class="wrap grid-2">
+    <div>
+      <h2><%= t('who_we_are') %></h2>
+      <p><%= L(org,'about') %></p>
+      <p><%= L(org,'legal') %></p>
+      <h3><%= t('approach') %></h3>
+      <p><%= L(org,'approach') %></p>
+    </div>
+    <div class="panel-grid">
+      <article class="panel panel-accent">
+        <h3><%= t('vision') %></h3>
+        <p><%= L(org,'vision') %></p>
+      </article>
+      <article class="panel panel-accent">
+        <h3><%= t('mission') %></h3>
+        <p><%= L(org,'mission') %></p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="section section-alt" id="principles">
+  <div class="wrap">
+    <div class="section-head"><div><p class="eyebrow"><%= t('values') %></p><h2><%= t('principles') %></h2></div></div>
+    <div class="card-grid">
+      <% values.forEach(function(v){ %>
+        <article class="card">
+          <h3><%= L(v,'title') %></h3>
+          <p><%= L(v,'text') %></p>
+        </article>
+      <% }) %>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="governance">
+  <div class="wrap grid-2">
+    <div>
+      <p class="eyebrow"><%= t('governance') %></p>
+      <h2><%= t('people_governance') %></h2>
+      <p><%= L(org,'governance') %></p>
+      <h3><%= t('strategic_objectives') %></h3>
+      <ol class="ordered">
+        <% objectives.forEach(function(o){ %><li><%= L(o,'text') %></li><% }) %>
+      </ol>
+    </div>
+    <div class="panel">
+      <h3><%= t('networks') %></h3>
+      <ul class="tick-list">
+        <% networks.forEach(function(n){ %><li><%= L(n,'text') %></li><% }) %>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="section section-alt" id="networks">
+  <div class="wrap">
+    <div class="section-head"><div><p class="eyebrow"><%= t('nav_partners') %></p><h2><%= t('partners_donors') %></h2></div><a class="link-arrow" href="/partners"><%= t('view_all') %></a></div>
+    <div class="logo-wall logo-wall-lg">
+      <% partners.slice(0,18).forEach(function(p){ %>
+        <span class="logo-chip" title="<%= L(p,'name') %>"><%= p.abbr || L(p,'name') %></span>
+      <% }) %>
+    </div>
+  </div>
+</section>
+
+<%- include('partials/footer') %>

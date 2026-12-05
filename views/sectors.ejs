@@ -1,0 +1,25 @@
+<%- include('partials/head') %>
+<%- include('partials/header') %>
+
+<div class="page-head">
+  <div class="wrap">
+    <nav class="crumbs" aria-label="breadcrumb"><a href="/"><%= t('nav_home') %></a><span>/</span><span><%= t('nav_work') %></span></nav>
+    <h1><%= t('areas_of_intervention') %></h1>
+    <p class="lead"><%= t('sectors_lead') %></p>
+  </div>
+</div>
+
+<section class="section">
+  <div class="wrap card-grid">
+    <% sectors.forEach(function(s){ %>
+      <a class="card sector-card" href="/sectors/<%= s.slug %>">
+        <span class="card-icon" aria-hidden="true"><%= s.icon %></span>
+        <h2><%= L(s,'title') %></h2>
+        <p><%= L(s,'summary') %></p>
+        <span class="card-meta"><%= (counts.projectsBySector[s.slug] || 0) %> <%= t('projects') %></span>
+      </a>
+    <% }) %>
+  </div>
+</section>
+
+<%- include('partials/footer') %>

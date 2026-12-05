@@ -1,0 +1,53 @@
+<%- include('partials/head') %>
+<%- include('partials/header') %>
+
+<div class="page-head">
+  <div class="wrap">
+    <nav class="crumbs" aria-label="breadcrumb"><a href="/"><%= t('nav_home') %></a><span>/</span><a href="/sectors"><%= t('nav_work') %></a><span>/</span><span><%= L(sector,'title') %></span></nav>
+    <h1><%= L(sector,'title') %></h1>
+    <p class="lead"><%= L(sector,'summary') %></p>
+  </div>
+</div>
+
+<section class="section">
+  <div class="wrap grid-2">
+    <div>
+      <h2><%= t('overview') %></h2>
+      <p><%= L(sector,'body') %></p>
+      <h3><%= t('activities') %></h3>
+      <ul class="tick-list">
+        <% (L(sector,'activities') || []).forEach(function(a){ %><li><%= a %></li><% }) %>
+      </ul>
+      <% if (sector.indicators && sector.indicators.length) { %>
+        <h3><%= t('indicators') %></h3>
+        <dl class="kv-list">
+          <% sector.indicators.forEach(function(i){ %><div><dt><%= L(i,'label') %></dt><dd><%= L(i,'value') %></dd></div><% }) %>
+        </dl>
+      <% } %>
+    </div>
+    <aside>
+      <div class="panel">
+        <h3><%= t('related_projects') %></h3>
+        <% if (!projects.length) { %><p class="muted"><%= t('no_projects_sector') %></p><% } %>
+        <ul class="side-list">
+          <% projects.forEach(function(p){ %>
+            <li><a href="/projects/<%= p.slug %>"><strong><%= L(p,'title') %></strong><span><%= p.donor %> · <span dir="ltr"><%= p.start %> – <%= p.end %></span></span></a></li>
+          <% }) %>
+        </ul>
+        <a class="btn btn-sm" href="/gis?sector=<%= sector.slug %>"><%= t('view_on_map') %></a>
+      </div>
+      <% if (images.length) { %>
+        <div class="panel">
+          <h3><%= t('nav_gallery') %></h3>
+          <div class="thumb-grid">
+            <% images.forEach(function(img){ %>
+              <a href="/gallery/<%= img.album_slug %>?image=<%= img.id %>"><img src="<%= img.src %>" alt="<%= L(img,'caption') %>" loading="lazy" decoding="async"></a>
+            <% }) %>
+          </div>
+        </div>
+      <% } %>
+    </aside>
+  </div>
+</section>
+
+<%- include('partials/footer') %>

@@ -1,0 +1,199 @@
+<%- include('partials/head') %>
+<%- include('partials/header') %>
+
+<section class="hero">
+  <div class="hero-bg" aria-hidden="true"></div>
+  <div class="wrap hero-in">
+    <div class="hero-copy">
+      <p class="eyebrow"><%= L(org,'tagline') %></p>
+      <h1><%= L(org,'name') %></h1>
+      <p class="hero-lead"><%= L(org,'intro') %></p>
+      <div class="hero-cta">
+        <a class="btn btn-primary" href="/projects"><%= t('explore_projects') %></a>
+        <a class="btn btn-outline" href="/gis"><%= t('open_map') %></a>
+      </div>
+      <ul class="hero-facts">
+        <% (stats || []).slice(0,3).forEach(function(s){ %>
+          <li><strong><%= s.value %></strong><span><%= L(s,'label') %></span></li>
+        <% }) %>
+      </ul>
+    </div>
+    <figure class="hero-figure">
+      <img src="/media/logo-mark.png" alt="PANCARE — <%= L(org,'name') %>" width="320" height="320">
+      <figcaption><%= L(org,'legal') %></figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="section" id="about">
+  <div class="wrap grid-2">
+    <div>
+      <p class="eyebrow"><%= t('who_we_are') %></p>
+      <h2><%= t('about_pancare') %></h2>
+      <p class="lead"><%= L(org,'about') %></p>
+      <p><%= L(org,'legal') %></p>
+      <a class="link-arrow" href="/about"><%= t('read_more') %></a>
+    </div>
+    <div class="panel-grid">
+      <article class="panel">
+        <h3><%= t('vision') %></h3>
+        <p><%= L(org,'vision') %></p>
+      </article>
+      <article class="panel">
+        <h3><%= t('mission') %></h3>
+        <p><%= L(org,'mission') %></p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="section section-alt" id="sectors">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <p class="eyebrow"><%= t('nav_work') %></p>
+        <h2><%= t('areas_of_intervention') %></h2>
+      </div>
+      <a class="link-arrow" href="/sectors"><%= t('view_all') %></a>
+    </div>
+    <div class="card-grid">
+      <% sectors.forEach(function(s){ %>
+        <a class="card sector-card" href="/sectors/<%= s.slug %>">
+          <span class="card-icon" aria-hidden="true"><%= s.icon %></span>
+          <h3><%= L(s,'title') %></h3>
+          <p><%= L(s,'summary') %></p>
+          <span class="card-meta"><%= (counts.projectsBySector[s.slug] || 0) %> <%= t('projects') %></span>
+        </a>
+      <% }) %>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="numbers">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <p class="eyebrow"><%= t('documented_figures') %></p>
+        <h2><%= t('by_the_numbers') %></h2>
+      </div>
+      <p class="note"><%= t('figures_source') %></p>
+    </div>
+    <ul class="stat-grid">
+      <% stats.forEach(function(s){ %>
+        <li><strong><%= s.value %></strong><span><%= L(s,'label') %></span></li>
+      <% }) %>
+    </ul>
+  </div>
+</section>
+
+<section class="section section-alt">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <p class="eyebrow"><%= t('portfolio') %></p>
+        <h2><%= t('featured_projects') %></h2>
+      </div>
+      <a class="link-arrow" href="/projects"><%= t('all_projects') %></a>
+    </div>
+    <div class="card-grid">
+      <% featured.forEach(function(p){ %>
+        <article class="card project-card">
+          <div class="card-top">
+            <span class="badge <%= p.status === 'Completed' ? 'badge-done' : 'badge-live' %>"><%= p.status === 'Completed' ? t('status_completed') : t('status_ongoing') %></span>
+            <span class="badge badge-soft"><%= p.donor %></span>
+          </div>
+          <h3><a href="/projects/<%= p.slug %>"><%= L(p,'title') %></a></h3>
+          <p><%= L(p,'summary').slice(0,140) %></p>
+          <dl class="mini-facts">
+            <div><dt><%= t('budget') %></dt><dd dir="ltr">$<%= Number(p.budget).toLocaleString('en-US') %></dd></div>
+            <div><dt><%= t('beneficiaries') %></dt><dd dir="ltr"><%= Number(p.beneficiaries).toLocaleString('en-US') %></dd></div>
+            <div><dt><%= t('period') %></dt><dd dir="ltr"><%= p.start %> – <%= p.end %></dd></div>
+          </dl>
+        </article>
+      <% }) %>
+    </div>
+  </div>
+</section>
+
+<section class="section map-teaser">
+  <div class="wrap grid-2">
+    <div>
+      <p class="eyebrow"><%= t('geographic_coverage') %></p>
+      <h2><%= t('interactive_map') %></h2>
+      <p><%= t('map_teaser') %></p>
+      <ul class="tick-list">
+        <li><%= t('map_feature_states') %></li>
+        <li><%= t('map_feature_localities') %></li>
+        <li><%= t('map_feature_layers') %></li>
+        <li><%= t('map_feature_measure') %></li>
+      </ul>
+      <a class="btn btn-primary" href="/gis"><%= t('open_map') %></a>
+    </div>
+    <div class="map-frame">
+      <div id="homeMap" class="map-canvas map-canvas-sm" role="application" aria-label="<%= t('interactive_map') %>"></div>
+      <p class="map-note"><%= t('attribution') %></p>
+    </div>
+  </div>
+</section>
+
+<section class="section section-alt">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <p class="eyebrow"><%= t('nav_gallery') %></p>
+        <h2><%= t('documentary_gallery') %></h2>
+      </div>
+      <a class="link-arrow" href="/gallery"><%= t('open_gallery') %></a>
+    </div>
+    <div class="masonry">
+      <% galleryPreview.forEach(function(img, i){ %>
+        <a class="tile" href="/gallery/<%= img.album_slug %>?image=<%= img.id %>">
+          <img src="<%= img.src %>" alt="<%= L(img,'caption') %>" loading="lazy" decoding="async" <% if(i===0){ %>fetchpriority="high"<% } %>>
+          <span class="tile-cap"><%= L(img,'caption') %></span>
+        </a>
+      <% }) %>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap grid-2">
+    <div>
+      <p class="eyebrow"><%= t('nav_news') %></p>
+      <h2><%= t('latest_updates') %></h2>
+      <ul class="news-list">
+        <% news.forEach(function(n){ %>
+          <li>
+            <a href="/news/<%= n.slug %>">
+              <time datetime="<%= n.date %>"><%= n.date %></time>
+              <strong><%= L(n,'title') %></strong>
+              <span><%= L(n,'excerpt') %></span>
+            </a>
+          </li>
+        <% }) %>
+      </ul>
+    </div>
+    <div>
+      <p class="eyebrow"><%= t('nav_partners') %></p>
+      <h2><%= t('partners_donors') %></h2>
+      <div class="logo-wall">
+        <% partners.slice(0,12).forEach(function(p){ %>
+          <span class="logo-chip" title="<%= L(p,'name') %>"><%= p.abbr || L(p,'name') %></span>
+        <% }) %>
+      </div>
+      <a class="link-arrow" href="/partners"><%= t('all_partners') %></a>
+    </div>
+  </div>
+</section>
+
+<section class="cta-band">
+  <div class="wrap cta-in">
+    <div>
+      <h2><%= t('cta_title') %></h2>
+      <p><%= t('cta_text') %></p>
+    </div>
+    <a class="btn btn-light" href="/contact"><%= t('nav_contact') %></a>
+  </div>
+</section>
+
+<%- include('partials/footer', { pageScript: '/js/home-map.js', extraCss: 'https://unpkg.com/leaflet@1.9.4/dist/leaflet.css' }) %>
