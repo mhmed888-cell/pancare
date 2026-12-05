@@ -131,7 +131,17 @@ const esc = (s) =>
 
 const asArray = (v) => (Array.isArray(v) ? v : v ? String(v).split(',').map((s) => s.trim()).filter(Boolean) : []);
 const num = (v) => Number(String(v).replace(/[^0-9.-]/g, '')) || 0;
-const published = (rows) => rows.filter((r) => r.published !== false);
+/**
+ * Public visibility of a content row. The editorial workflow stores an explicit
+ * review status; legacy rows only carry the boolean `published` flag. Drafts and
+ * items awaiting review must never reach the public site.
+ */
+const isPublic = (row) => {
+  if (!row) return false;
+  if (row.status) return row.status === 'published';
+  return row.published !== false;
+};
+const published = (rows) => rows.filter(isPublic);
 const money = (n) =>
   n ? '$' + Number(n).toLocaleString('en-US', { maximumFractionDigits: 0 }) : '—';
 const compact = (n) => {
@@ -146,7 +156,7 @@ app.locals.money = money;
 app.locals.compact = compact;
 
 function projectBySlug(slug) {
-  return store.all('projects').find((p) => p.slug === slug) || null;
+  return store.all('projects').find((p) => p.slug === slug && isPublic(p)) || null;
 }
 function stateList() {
   const set = new Set();
