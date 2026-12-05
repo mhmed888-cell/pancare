@@ -696,7 +696,16 @@ app.get('/legacy-profile.html', (req, res) => {
 
 app.use((req, res) => {
   if (req.path.startsWith('/api/')) return res.status(404).json({ error: 'not found' });
-  res.status(404).render('error', { title: '404', code: 404 });
+  const ar = res.locals.lang === 'ar';
+  res.status(404).render('error', {
+    title: ar ? 'الصفحة غير موجودة' : 'Page not found',
+    status: 404,
+    code: 404,
+    heading: ar ? 'الصفحة غير موجودة' : 'Page not found',
+    message: ar
+      ? 'الرابط الذي طلبته غير متاح. يمكنك العودة إلى الصفحة الرئيسية أو استعراض المشاريع.'
+      : 'The page you requested is not available. Return to the homepage or browse our projects.',
+  });
 });
 
 app.use((err, req, res, next) => {
@@ -704,7 +713,20 @@ app.use((err, req, res, next) => {
   if (res.headersSent) return next(err);
   const status = err.status || 500;
   if (req.path.startsWith('/api/')) return res.status(status).json({ error: err.message });
-  res.status(status).render('error', { title: String(status), code: status, detail: status === 500 ? null : err.message });
+  const ar = res.locals.lang === 'ar';
+  res.status(status).render('error', {
+    title: String(status),
+    status,
+    code: status,
+    detail: status === 500 ? null : err.message,
+    heading: status === 500 ? (ar ? 'خطأ في الخادم' : 'Server error') : ar ? 'تعذر تنفيذ الطلب' : 'Request could not be completed',
+    message:
+      status === 500
+        ? ar
+          ? 'حدث خطأ غير متوقع. تم تسجيل المشكلة وسيتم مراجعتها.'
+          : 'An unexpected error occurred. The issue has been logged for review.'
+        : err.message,
+  });
 });
 
 module.exports = { app, RESOURCES, portfolio };
