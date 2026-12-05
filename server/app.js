@@ -375,6 +375,48 @@ const RESOURCES = {
     list: ['name', 'email', 'subject', 'created_at'],
   },
 };
+
+/* ------------------------------------------------ editorial review workflow */
+// Every content resource carries a review status. Editors work in draft and can
+// submit for review; only content managers and above can publish.
+const CONTENT_RESOURCES = ['projects', 'albums', 'images', 'news', 'reports', 'partners', 'locations'];
+const REVIEW_STATUSES = ['draft', 'pending', 'published'];
+
+CONTENT_RESOURCES.forEach((key) => {
+  const cfg = RESOURCES[key];
+  if (!cfg) return;
+  cfg.fields = cfg.fields.filter((f) => f.name !== 'published');
+  cfg.fields.push({
+    name: 'status',
+    type: 'select',
+    options: REVIEW_STATUSES,
+    label: { en: 'Status (publishing needs a content manager)', ar: 'الحالة (النشر يتطلب مدير محتوى)' },
+  });
+  cfg.list = cfg.list.filter((f) => f !== 'published').concat('status');
+  cfg.workflow = true;
+});
+
+/**
+ * Resolve the stored review status for a save. Editors may not publish: their
+ * publish attempt becomes a pending submission for review, and their edits to
+ * already-published content leave it published.
+ */
+function applyReviewStatus(req, row, existing) {
+  const isManager = auth.hasRole(req.user, 'content_manager');
+  let status = REVIEW_STATUSES.includes(row.status) ? row.status : (existing && existing.status) || 'draft';
+  if (!isManager) {
+    if (existing && existing.status === 'published') status = 'published';
+    else if (status === 'published') status = 'pending';
+  }
+  row.status = status;
+  row.published = status === 'published';
+  if (status === 'pending') {
+    row.submitted_by = req.user.email;
+    row.submitted_at = new Date().toISOString();
+  }
+  return row;
+}
+
 app.locals.RESOURCES = RESOURCES;
 
 const upload = multer({
@@ -413,11 +455,17 @@ function adminLocals(req, res, next) {
     { key: 'locations', href: '/admin/locations' },
     { key: 'partners', href: '/admin/partners' },
     { key: 'reports', href: '/admin/reports' },
+    { key: 'review', href: '/admin/review', min: 'content_manager' },
     { key: 'messages', href: '/admin/messages', min: 'content_manager' },
     { key: 'users', href: '/admin/users', min: 'admin' },
   ];
   res.locals.resourceLabels = Object.fromEntries(
     Object.entries(RESOURCES).map(([k, v]) => [k, v.label[res.locals.lang] || v.label.en])
+  );
+  res.locals.resourceLabels.review = res.locals.lang === 'ar' ? 'قائمة المراجعة' : 'Review queue';
+  res.locals.pendingCount = CONTENT_RESOURCES.reduce(
+    (n, key) => n + store.all(key).filter((r) => r.status === 'pending').length,
+    0
   );
   next();
 }
@@ -491,11 +539,52 @@ app.get('/admin', (req, res) => {
       messages: messages.length,
       unread: messages.filter((m) => !m.read).length,
       drafts: projects.filter((p) => p.published === false).length,
+      pending: CONTENT_RESOURCES.reduce(
+        (n, key) => n + store.all(key).filter((r) => r.status === 'pending').length,
+        0
+      ),
     },
     stats: portfolio(),
     recent: store.all('audit').slice(-8).reverse(),
     latestMessages: messages.slice(-3).reverse(),
   });
+});
+
+app.get('/admin/review', auth.requireRole('content_manager'), (req, res) => {
+  const groups = CONTENT_RESOURCES.map((key) => ({
+    key,
+    label: res.locals.resourceLabels[key] || key,
+    rows: store.all(key).filter((r) => r.status === 'pending'),
+  })).filter((g) => g.rows.length);
+  res.render('admin/review', {
+    title: 'Review queue',
+    groups,
+    total: groups.reduce((n, g) => n + g.rows.length, 0),
+  });
+});
+
+app.post('/admin/review/:resource/:id/:decision', auth.checkCsrf, auth.requireRole('content_manager'), (req, res) => {
+  const { resource, id, decision } = req.params;
+  const cfg = RESOURCES[resource];
+  if (!cfg || !cfg.workflow) return res.status(404).send('Unknown resource');
+  const row = store.get(resource, id);
+  if (!row) return res.status(404).send('Record not found');
+  const reviewed = { reviewed_by: req.user.email, reviewed_at: new Date().toISOString() };
+  if (decision === 'approve') {
+    store.update(resource, id, { ...reviewed, status: 'published', published: true, review_note: '' });
+    store.audit(req.user.email, 'approve', resource, id);
+  } else if (decision === 'reject') {
+    store.update(resource, id, {
+      ...reviewed,
+      status: 'draft',
+      published: false,
+      review_note: String((req.body && req.body.note) || '').slice(0, 500),
+    });
+    store.audit(req.user.email, 'reject', resource, id);
+  } else {
+    return res.status(400).send('Unknown decision');
+  }
+  res.redirect('/admin/review');
 });
 
 app.post('/admin/upload', upload.single('file'), (req, res) => {
@@ -553,8 +642,6 @@ function coerce(cfg, body, existing) {
       if (raw) out.password = String(raw);
     } else out[f.name] = String(raw === undefined ? '' : raw).trim();
   });
-  // publishing requires content_manager
-  if (existing) out.published = body.published === 'on' && existing.published !== undefined ? true : body.published === 'on';
   return out;
 }
 
@@ -595,7 +682,7 @@ app.post('/admin/:resource', auth.checkCsrf, (req, res, next) => {
     if (!row.state_ar) row.state_ar = row.state;
   }
   if (resource === 'messages') row.read = false;
-  if (!auth.hasRole(req.user, 'content_manager')) row.published = false;
+  if (RESOURCES[resource].workflow) applyReviewStatus(req, row, null);
   const saved = store.insert(resource, row);
   store.audit(req.user.email, 'create', resource, saved.id);
   res.redirect('/admin/' + resource);
@@ -619,10 +706,7 @@ app.post('/admin/:resource/:id', auth.checkCsrf, (req, res, next) => {
     store.audit(req.user.email, 'update', resource, id);
     return res.redirect('/admin/' + resource);
   }
-  if (!auth.hasRole(req.user, 'content_manager')) {
-    // editors cannot publish or unpublish: keep the current publication state
-    data.published = existing.published !== false;
-  }
+  if (RESOURCES[resource].workflow) applyReviewStatus(req, data, existing);
   if ((resource === 'projects' || resource === 'albums' || resource === 'news') && !data.slug) data.slug = existing.slug;
   store.update(resource, id, data);
   store.audit(req.user.email, 'update', resource, id);
