@@ -39,7 +39,7 @@ function publicUser(user) {
   return rest;
 }
 
-function createUser({ name, email, password, role }) {
+async function createUser({ name, email, password, role }) {
   const { salt, hash } = hashPassword(password);
   return store.insert('users', {
     name,
@@ -58,23 +58,31 @@ function authenticate(email, password) {
   return user;
 }
 
-function createSession(user) {
+async function createSession(user) {
   const token = crypto.randomBytes(32).toString('hex');
-  sessions.set(token, {
+  const session = {
     userId: user.id,
     role: user.role,
     csrf: crypto.randomBytes(24).toString('hex'),
     expires: Date.now() + SESSION_TTL,
-  });
+  };
+  sessions.set(token, session);
+  // Persist the session so sign-in survives a restart or a second instance.
+  if (store.db.enabled) await store.db.saveSession(token, session);
   return token;
 }
 
-function getSession(token) {
+async function getSession(token) {
   if (!token) return null;
-  const session = sessions.get(token);
+  let session = sessions.get(token);
+  if (!session && store.db.enabled) {
+    session = await store.db.loadSession(token);
+    if (session) sessions.set(token, session);
+  }
   if (!session) return null;
   if (session.expires < Date.now()) {
     sessions.delete(token);
+    if (store.db.enabled) await store.db.deleteSession(token);
     return null;
   }
   const user = store.get('users', session.userId);
@@ -85,8 +93,10 @@ function getSession(token) {
   return { ...session, user };
 }
 
-function destroySession(token) {
-  if (token) sessions.delete(token);
+async function destroySession(token) {
+  if (!token) return;
+  sessions.delete(token);
+  if (store.db.enabled) await store.db.deleteSession(token);
 }
 
 function hasRole(user, minimum) {
@@ -95,9 +105,9 @@ function hasRole(user, minimum) {
 }
 
 /** Attach req.user / res.locals.user and the CSRF token for every request. */
-function attachUser(req, res, next) {
+async function attachUser(req, res, next) {
   const token = req.cookies ? req.cookies.pc_sid : null;
-  const session = getSession(token);
+  const session = await getSession(token);
   req.sessionToken = token;
   req.user = session ? session.user : null;
   req.csrfToken = session ? session.csrf : null;
