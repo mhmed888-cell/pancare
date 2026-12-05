@@ -78,6 +78,10 @@ app.use(
 app.use('/uploads', express.static(store.UPLOAD_DIR, { maxAge: '7d' }));
 app.use('/docs', express.static(path.join(ROOT, 'public/docs'), { maxAge: '1h' }));
 app.use('/media', express.static(path.join(ROOT, 'public/media'), { maxAge: '7d' }));
+// Map libraries are served from the installed packages so the GIS pages do not
+// depend on a third-party CDN being reachable or fast at first paint.
+app.use('/vendor/leaflet', express.static(path.join(ROOT, 'node_modules/leaflet/dist'), { maxAge: '30d', immutable: true }));
+app.use('/vendor/leaflet-markercluster', express.static(path.join(ROOT, 'node_modules/leaflet.markercluster/dist'), { maxAge: '30d', immutable: true }));
 
 /* ------------------------------------------------------------------ language */
 const LANGS = ['en', 'ar'];
