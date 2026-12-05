@@ -612,7 +612,7 @@ module.exports = function registerPublicRoutes(app, ctx) {
     });
   });
 
-  app.post('/contact', (req, res) => {
+  app.post('/contact', async (req, res) => {
     const body = req.body || {};
     const token = body._csrf || body.csrf || req.get('x-csrf-token');
     const honeypot = String(body.website || '').trim();
@@ -624,7 +624,7 @@ module.exports = function registerPublicRoutes(app, ctx) {
     if (!validCsrf(token) || honeypot || !name || !message || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) {
       return res.redirect('/contact?error=1');
     }
-    store.insert('messages', {
+    await store.insert('messages', {
       name,
       email,
       subject,
@@ -634,8 +634,8 @@ module.exports = function registerPublicRoutes(app, ctx) {
       received: new Date().toISOString(),
       read: false,
     });
-    store.persist();
-    store.audit(email, 'create', 'messages', 'contact-form');
+    await store.persist();
+    await store.audit(email, 'create', 'messages', 'contact-form');
     res.redirect('/contact?sent=1');
   });
 
@@ -711,7 +711,14 @@ module.exports = function registerPublicRoutes(app, ctx) {
     });
   });
 
-  app.get('/healthz', (req, res) => {
-    res.json({ status: 'ok', projects: allProjects().length, sites: allLocations().length });
+  app.get('/healthz', async (req, res) => {
+    const database = await store.health();
+    res.json({
+      status: 'ok',
+      store: store.backend,
+      database,
+      projects: allProjects().length,
+      sites: allLocations().length,
+    });
   });
 };
