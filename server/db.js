@@ -235,6 +235,39 @@ async function deleteMedia(filename) {
   await query('delete from media where filename = $1', [filename]);
 }
 
+/* ---------------------------------------------------------------- sessions */
+
+async function saveSession(token, session) {
+  await ensureSchema();
+  await query(
+    `insert into app_sessions (token, user_id, role, csrf, expires_at)
+     values ($1, $2, $3, $4, to_timestamp($5 / 1000.0))
+     on conflict (token) do update set csrf = $4, expires_at = to_timestamp($5 / 1000.0)`,
+    [token, session.userId, session.role, session.csrf, session.expires]
+  );
+}
+
+async function loadSession(token) {
+  await ensureSchema();
+  const res = await query(
+    'select token, user_id, role, csrf, expires_at from app_sessions where token = $1 and expires_at > now()',
+    [token]
+  );
+  const row = res.rows[0];
+  if (!row) return null;
+  return { userId: row.user_id, role: row.role, csrf: row.csrf, expires: new Date(row.expires_at).getTime() };
+}
+
+async function deleteSession(token) {
+  await ensureSchema();
+  await query('delete from app_sessions where token = $1', [token]);
+}
+
+async function pruneSessions() {
+  await ensureSchema();
+  await query('delete from app_sessions where expires_at < now()');
+}
+
 /* ------------------------------------------------------------------ health */
 
 async function health() {
@@ -288,6 +321,10 @@ module.exports = {
   getMedia,
   listMedia,
   deleteMedia,
+  saveSession,
+  loadSession,
+  deleteSession,
+  pruneSessions,
   health,
   hasPostgis,
   close,
