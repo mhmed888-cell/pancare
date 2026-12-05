@@ -64,8 +64,8 @@
       <div class="form-actions">
         <button class="btn btn-primary" type="submit"><%= isNew ? 'Create' : 'Save changes' %></button>
         <a class="btn btn-ghost" href="/admin/<%= resource %>">Cancel</a>
-        <% if (!hasRole('content_manager') && cfg.fields.some(function(f){ return f.name === 'published'; })) { %>
-          <span class="muted">Only content managers can publish records.</span>
+        <% if (!hasRole('content_manager') && cfg.fields.some(function(f){ return f.name === 'status'; })) { %>
+          <span class="muted">Editors save drafts and submit them for review; content managers publish.</span>
         <% } %>
       </div>
     </form>
