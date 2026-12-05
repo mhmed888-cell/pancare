@@ -354,6 +354,7 @@ html[dir="rtl"] .hero-bg::after {
 .pill { padding: .12rem .5rem; border-radius: 999px; font-size: .72rem; font-weight: 700; }
 .pill-on { background: #e8f6ee; color: var(--ok); }
 .pill-off { background: #fdeceb; color: var(--danger); }
+.pill-warn { background: #fff5e5; color: #a86612; }
 
 .chip, .chips a, .chips-lg a {
   display: inline-flex; align-items: center; gap: .35rem; padding: .32rem .78rem;

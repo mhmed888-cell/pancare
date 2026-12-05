@@ -138,3 +138,17 @@
     }, 5200);
   });
 })();
+
+/* Admin list filter: narrow the table rows as the user types. */
+(function () {
+  var input = document.getElementById('admFilter');
+  var table = document.getElementById('admTable');
+  if (!input || !table) return;
+  var rows = Array.prototype.slice.call(table.querySelectorAll('tbody tr'));
+  input.addEventListener('input', function () {
+    var q = input.value.trim().toLowerCase();
+    rows.forEach(function (tr) {
+      tr.hidden = q !== '' && tr.textContent.toLowerCase().indexOf(q) === -1;
+    });
+  });
+})();
