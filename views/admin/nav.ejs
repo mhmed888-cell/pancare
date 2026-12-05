@@ -7,7 +7,7 @@
     <a href="/admin" class="<%= path === '/admin' ? 'on' : '' %>"><%= t('admin_dashboard') %></a>
     <% nav.forEach(function(item){ %>
       <% if (!item.min || hasRole(item.min)) { %>
-        <a href="<%= item.href %>" class="<%= path.indexOf(item.href) === 0 ? 'on' : '' %>"><%= resourceLabels[item.key] || item.key %></a>
+        <a href="<%= item.href %>" class="<%= path.indexOf(item.href) === 0 ? 'on' : '' %>"><%= resourceLabels[item.key] || item.key %><% if (item.key === 'review' && pendingCount) { %> <span class="pill pill-on"><%= pendingCount %></span><% } %></a>
       <% } %>
     <% }) %>
     <% if (hasRole('admin')) { %>
