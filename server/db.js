@@ -70,7 +70,7 @@ async function loadDocument() {
   await ensureSchema();
   const doc = { version: 2, updated_at: new Date().toISOString(), settings: {} };
 
-  const content = await query('select id, collection, data, status, published, created_at, updated_at from content order by created_at');
+  const content = await query('select id, collection, data, status, published, created_by, created_at, updated_at from content order by created_at');
   for (const row of content.rows) {
     if (!doc[row.collection]) doc[row.collection] = [];
     doc[row.collection].push({
@@ -78,6 +78,7 @@ async function loadDocument() {
       id: row.id,
       status: row.status,
       published: row.published,
+      created_by: row.created_by || null,
       created_at: row.created_at.toISOString(),
       updated_at: row.updated_at.toISOString(),
     });
@@ -114,13 +115,14 @@ const CONTENT_COLLECTIONS = ['projects', 'albums', 'images', 'news', 'reports', 
 /** Insert or update one content row, promoting status/published to columns. */
 async function saveContent(collection, row) {
   await ensureSchema();
-  const { id, status, published, created_at, updated_at, ...data } = row;
+  const { id, status, published, created_by, created_at, updated_at, ...data } = row;
   await query(
-    `insert into content (id, collection, data, status, published, created_at, updated_at)
-     values ($1, $2, $3::jsonb, $4, $5, coalesce($6, now()), now())
+    `insert into content (id, collection, data, status, published, created_by, created_at, updated_at)
+     values ($1, $2, $3::jsonb, $4, $5, $6, coalesce($7, now()), now())
      on conflict (id) do update
-       set data = $3::jsonb, status = $4, published = $5, updated_at = now()`,
-    [id, collection, JSON.stringify(data), status || 'draft', Boolean(published), created_at || null]
+       set data = $3::jsonb, status = $4, published = $5,
+           created_by = coalesce(content.created_by, $6), updated_at = now()`,
+    [id, collection, JSON.stringify(data), status || 'draft', Boolean(published), created_by || null, created_at || null]
   );
 }
 
@@ -189,11 +191,11 @@ async function replaceDocument(doc) {
     await client.query('delete from content');
     for (const collection of CONTENT_COLLECTIONS) {
       for (const row of doc[collection] || []) {
-        const { id, status, published, created_at, updated_at, ...data } = row;
+        const { id, status, published, created_by, created_at, updated_at, ...data } = row;
         await client.query(
-          `insert into content (id, collection, data, status, published, created_at, updated_at)
-           values ($1, $2, $3::jsonb, $4, $5, coalesce($6, now()), now())`,
-          [id, collection, JSON.stringify(data), status || 'draft', Boolean(published), created_at || null]
+          `insert into content (id, collection, data, status, published, created_by, created_at, updated_at)
+           values ($1, $2, $3::jsonb, $4, $5, $6, coalesce($7, now()), now())`,
+          [id, collection, JSON.stringify(data), status || 'draft', Boolean(published), created_by || null, created_at || null]
         );
       }
     }
