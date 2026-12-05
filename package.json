@@ -1,0 +1,22 @@
+{
+  "name": "pancare-platform",
+  "version": "2.0.0",
+  "private": true,
+  "description": "PANCARE institutional digital platform: bilingual website, GIS, media gallery and CMS",
+  "main": "server/index.js",
+  "scripts": {
+    "start": "node server/index.js",
+    "seed": "node scripts/build-seed.mjs",
+    "test": "node --test tests/"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "ejs": "^3.1.10",
+    "express": "^4.21.2",
+    "leaflet": "^1.9.4",
+    "leaflet.markercluster": "^1.5.3",
+    "multer": "^2.0.2"
+  }
+}
