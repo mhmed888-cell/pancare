@@ -138,7 +138,10 @@ function requireRole(minimum) {
 
 function checkCsrf(req, res, next) {
   if (req.method !== 'POST') return next();
-  const sent = (req.body && req.body._csrf) || req.get('x-csrf-token');
+  // Admin forms post the token as `csrf` (see views/admin/*.ejs); API clients may
+  // send `_csrf` or the x-csrf-token header. Accept all three.
+  const body = req.body || {};
+  const sent = body.csrf || body._csrf || req.get('x-csrf-token');
   if (!req.user || !req.csrfToken || sent !== req.csrfToken) {
     return res.status(403).send('Invalid or expired form token. Reload the page and try again.');
   }
