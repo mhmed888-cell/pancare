@@ -61,9 +61,9 @@ async function csrf() {
 
 test.before(async () => {
   await store.ready();
-  server = app.listen(0, '127.0.0.1');
+  server = app.listen(0, '0.0.0.0');
   await new Promise((resolve) => server.once('listening', resolve));
-  base = `http://127.0.0.1:${server.address().port}`;
+  base = `http://localhost:${server.address().port}`;
 });
 
 test.after(() => {
