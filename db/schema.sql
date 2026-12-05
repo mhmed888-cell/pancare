@@ -22,9 +22,14 @@ create table if not exists content (
   data        jsonb not null default '{}'::jsonb,
   status      text not null default 'draft' check (status in ('draft', 'pending', 'published')),
   published   boolean not null default false,
+  created_by  text,
   created_at  timestamptz not null default now(),
   updated_at  timestamptz not null default now()
 );
+
+-- Ownership tracking for existing installs (idempotent).
+alter table content add column if not exists created_by text;
+create index if not exists content_created_by_idx on content (created_by);
 
 create index if not exists content_collection_idx on content (collection);
 create index if not exists content_public_idx on content (collection, published);
