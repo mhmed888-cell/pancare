@@ -78,6 +78,27 @@ for (const [collection, prefix] of [
   }
 }
 
+// every asset referenced by the seeded content must resolve (no broken media)
+const assets = new Set();
+for (const collection of ['images', 'albums', 'reports', 'partners']) {
+  for (const row of store.all(collection) || []) {
+    for (const value of [row.src, row.full, row.cover, row.file, row.logo, row.image]) {
+      if (typeof value === 'string' && value.startsWith('/')) assets.add(value);
+    }
+  }
+}
+assets.add('/media/logo-mark.png');
+assets.add('/img/logo-mark.png');
+for (const asset of assets) {
+  const res = await fetch(base + asset, { method: 'HEAD' });
+  if (res.status !== 200) {
+    failures++;
+    console.log(`FAIL ${res.status} ${asset} :: referenced asset missing`);
+  } else {
+    console.log(`ok   ${res.status} ${asset}`);
+  }
+}
+
 server.close();
 console.log(failures ? `\n${failures} route(s) failed` : '\nall routes responded');
 process.exit(failures ? 1 : 0);
