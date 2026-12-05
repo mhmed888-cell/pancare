@@ -1,0 +1,1603 @@
+{
+ "version": 1,
+ "settings": {
+  "org": {
+   "name_en": "Pan Health Care Organization",
+   "name_ar": "منظمة الرعاية الصحية الشاملة – بانكير",
+   "short_en": "PANCARE",
+   "short_ar": "بانكير",
+   "tagline_en": "Working with communities across Sudan since 2003",
+   "tagline_ar": "تعمل مع المجتمعات في السودان منذ 2003",
+   "hero_en": "A child fed today, a future saved tomorrow",
+   "hero_ar": "طفل يُغذّى اليوم، ومستقبل يُنقذ غدًا",
+   "established": "2003-01-10",
+   "legal_en": "Registered with the Humanitarian Aid Commission (HAC), No. 1349, under the Sudan Voluntary Work Act. National, non-governmental, non-political and non-religious humanitarian organization.",
+   "legal_ar": "مسجلة لدى مفوضية العون الإنساني برقم 1349 بموجب قانون العمل الطوعي السوداني. منظمة إنسانية وطنية غير حكومية وغير سياسية وغير دينية.",
+   "vision_en": "A leading community-enabling organization delivering sustainable and diverse health and development services that promote equity, resilience and lasting impact.",
+   "vision_ar": "منظمة رائدة تُمكّن المجتمعات وتقدم خدمات صحية وإنمائية مستدامة ومتنوعة تعزز الإنصاف والصمود والأثر المستدام.",
+   "mission_en": "PANCARE is committed to delivering a comprehensive range of effective health interventions in humanitarian settings through curative, preventive, protective and promotive services, nutrition support, WASH interventions and protection initiatives, guided by integrated and sustainable development efforts.",
+   "mission_ar": "تلتزم بانكير بتقديم مجموعة شاملة من التدخلات الصحية الفعالة في السياقات الإنسانية عبر الخدمات العلاجية والوقائية والحماية والتعزيز، ودعم التغذية، وتدخلات المياه والإصحاح، ومبادرات الحماية، في إطار جهود تنموية متكاملة ومستدامة.",
+   "values": [
+    {
+     "en": "Excellence",
+     "ar": "التميز"
+    },
+    {
+     "en": "Accountability and transparency",
+     "ar": "المساءلة والشفافية"
+    },
+    {
+     "en": "Equality",
+     "ar": "المساواة"
+    },
+    {
+     "en": "Respect for human dignity and rights",
+     "ar": "احترام الكرامة والحقوق الإنسانية"
+    },
+    {
+     "en": "Effectiveness and efficiency",
+     "ar": "الفاعلية والكفاءة"
+    },
+    {
+     "en": "Participatory engagement",
+     "ar": "المشاركة المجتمعية"
+    },
+    {
+     "en": "Sustainability",
+     "ar": "الاستدامة"
+    }
+   ],
+   "principles": [
+    {
+     "en": "Humanity: alleviating suffering and protecting life, health and dignity wherever needs arise.",
+     "ar": "الإنسانية: تخفيف المعاناة وحماية الحياة والصحة والكرامة حيثما وجدت الحاجة."
+    },
+    {
+     "en": "Neutrality: independent of political, racial, religious or ideological positions.",
+     "ar": "الحياد: الاستقلال عن المواقف السياسية أو العرقية أو الدينية أو الأيديولوجية."
+    },
+    {
+     "en": "Impartiality: responding solely based on need.",
+     "ar": "عدم التحيز: الاستجابة على أساس الحاجة فقط."
+    },
+    {
+     "en": "Operational independence: deciding freely from political, economic or military influence.",
+     "ar": "الاستقلال التشغيلي: القرار الحر بعيدًا عن التأثير السياسي أو الاقتصادي أو العسكري."
+    },
+    {
+     "en": "Solidarity: standing with affected communities in mutual support and shared responsibility.",
+     "ar": "التضامن: الوقوف مع المجتمعات المتأثرة في الدعم المتبادل والمسؤولية المشتركة."
+    }
+   ],
+   "approach": [
+    {
+     "title_en": "Evidence-based planning",
+     "title_ar": "التخطيط القائم على الأدلة",
+     "body_en": "Baseline surveys, needs assessments and pre-implementation studies inform strategic planning and adaptive program management.",
+     "body_ar": "تُستخدم المسوحات الأساسية وتقييمات الاحتياج والدراسات القبلية في التخطيط الاستراتيجي والإدارة التكيفية للبرامج."
+    },
+    {
+     "title_en": "Institutional collaboration",
+     "title_ar": "التعاون المؤسسي",
+     "body_en": "Close coordination with line ministries ensures technical integrity, national compliance and government ownership.",
+     "body_ar": "التنسيق الوثيق مع الوزارات المختصة يضمن السلامة الفنية والالتزام الوطني والملكية الحكومية."
+    },
+    {
+     "title_en": "Partnership and coordination",
+     "title_ar": "الشراكة والتنسيق",
+     "body_en": "Active collaboration with humanitarian and development actors, local authorities and coordination platforms prevents duplication of effort.",
+     "body_ar": "التعاون النشط مع الجهات الإنسانية والتنموية والسلطات المحلية ومنصات التنسيق يمنع تكرار الجهود."
+    },
+    {
+     "title_en": "Community-based implementation",
+     "title_ar": "التنفيذ المجتمعي",
+     "body_en": "PANCARE co-implements with CBOs, building their capacity to assume full ownership through structured exit and transition strategies.",
+     "body_ar": "تنفذ بانكير بالشراكة مع منظمات المجتمع المحلي وتبني قدراتها لتولي الملكية الكاملة عبر استراتيجيات خروج وانتقال منظمة."
+    },
+    {
+     "title_en": "Sustainability planning",
+     "title_ar": "تخطيط الاستدامة",
+     "body_en": "Public-private partnerships, community contributions and government co-financing reduce dependency on international relief funding.",
+     "body_ar": "الشراكات بين القطاعين العام والخاص ومساهمات المجتمع والتمويل الحكومي المشترك تقلل الاعتماد على التمويل الإغاثي الدولي."
+    },
+    {
+     "title_en": "Do No Harm",
+     "title_ar": "عدم الإضرار",
+     "body_en": "Protection work strengthens community-based structures and ensures external resources do not deepen existing tensions.",
+     "body_ar": "يعزز عمل الحماية الهياكل المجتمعية ويضمن ألا تؤدي الموارد الخارجية إلى تعميق التوترات القائمة."
+    }
+   ],
+   "governance_en": "A Board of Directors appoints an Internal Auditor, donor compliance personnel and sectoral advisors for oversight and technical guidance. The Country Director leads the management team, which includes Program, Resources Mobilization and Quality Assurance, Operations, Finance, MEAL, HR and sector heads.",
+   "governance_ar": "يعين مجلس الإدارة مدققًا داخليًا ومسؤولي الامتثال للمانحين ومستشارين قطاعيين للإشراف والتوجيه الفني. يقود المدير القطري فريق الإدارة الذي يضم البرامج وتعبئة الموارد وضمان الجودة والعمليات والمالية والرصد والتقييم والموارد البشرية ورؤساء القطاعات.",
+   "capacity_en": "Technical experts across health, nutrition, WASH, protection and early recovery; long-standing operational presence in Sudan; and strong financial, administrative, logistical and supply chain systems, with internal reviews, compliance assessments and annual independent audits.",
+   "capacity_ar": "خبراء فنيون في الصحة والتغذية والمياه والإصحاح والحماية والتعافي المبكر؛ وحضور تشغيلي راسخ في السودان؛ وأنظمة مالية وإدارية ولوجستية وسلاسل إمداد قوية، مع مراجعات داخلية وتقييمات امتثال وتدقيق خارجي سنوي.",
+   "networks_en": "Active member of the World Association of Non-Governmental Organizations (WANGO) and the Advisory Group of the International Cities of Peace Alliance, with sustained engagement with UN bodies, international institutions, INGOs and civil society.",
+   "networks_ar": "عضو نشط في الرابطة العالمية للمنظمات غير الحكومية (WANGO) وفي المجموعة الاستشارية لتحالف المدن الدولية للسلام، مع تفاعل مستمر مع هيئات الأمم المتحدة والمؤسسات الدولية والمنظمات غير الحكومية والمجتمع المدني.",
+   "stats": [
+    {
+     "value": "23",
+     "label_en": "Years of operation",
+     "label_ar": "سنوات العمل"
+    },
+    {
+     "value": "150+",
+     "label_en": "Staff",
+     "label_ar": "الموظفون"
+    },
+    {
+     "value": "1,200+",
+     "label_en": "Volunteers",
+     "label_ar": "المتطوعون"
+    },
+    {
+     "value": "8",
+     "label_en": "States covered",
+     "label_ar": "الولايات المغطاة"
+    },
+    {
+     "value": "$9.5M+",
+     "label_en": "Managed 2022–24",
+     "label_ar": "المُدار 2022–24"
+    }
+   ],
+   "offices": [
+    "Khartoum",
+    "Red Sea",
+    "Blue Nile",
+    "South Kordofan",
+    "Gedaref",
+    "Sennar",
+    "Gezira"
+   ],
+   "contact": {
+    "email": "info@panhealthcare.org",
+    "phones": [
+     "+249 912356724",
+     "+249 123270038"
+    ],
+    "website": "www.panhealthcare.org",
+    "social": "@panhealthcare",
+    "address_en": "HQ Office — Khartoum, Sudan",
+    "address_ar": "المكتب الرئيسي — الخرطوم، السودان"
+   }
+  },
+  "generated_at": "2026-12-05T15:33:11.330Z",
+  "source": "PANCARE organizational profile"
+ },
+ "projects": [
+  {
+   "id": "proj-1",
+   "slug": "phase-ii-of-the-integrated-life-saving-interventions-in-health-and-nut-1",
+   "title_en": "Phase II of the Integrated Life-Saving Interventions in Health and Nutrition for Vulnerable Communities in Blue Nile and Sennar States",
+   "title_ar": "المرحلة الثانية من التدخلات المتكاملة المنقذة للحياة في مجالي الصحة والتغذية للمجتمعات الضعيفة في ولايتي النيل الأزرق وسنار",
+   "donor": "UNICEF",
+   "donor_ar": "اليونيسف",
+   "status": "ongoing",
+   "sectors": [
+    "nutrition",
+    "health"
+   ],
+   "states": [
+    "Blue Nile",
+    "Sennar"
+   ],
+   "localities": [],
+   "beneficiaries": 2815366,
+   "budget": 3288250,
+   "currency": "USD",
+   "start": "",
+   "end": "2026-03-31",
+   "summary_en": "Phase II of the Integrated Life-Saving Interventions in Health and Nutrition for Vulnerable Communities in Blue Nile and Sennar States. Funded by UNICEF. Implementation period 2026-03-31. Status: Ongoing.",
+   "summary_ar": "المرحلة الثانية من التدخلات المتكاملة المنقذة للحياة في مجالي الصحة والتغذية للمجتمعات الضعيفة في ولايتي النيل الأزرق وسنار. بتمويل من اليونيسف. فترة التنفيذ 2026-03-31. الحالة: جاري.",
+   "objectives_en": [],
+   "objectives_ar": [],
+   "results_en": [],
+   "results_ar": [],
+   "indicators_en": [],
+   "indicators_ar": [],
+   "image": "",
+   "published": true,
+   "featured": true,
+   "source": "PANCARE organizational profile (approved budgets, dates and statuses)"
+  },
+  {
+   "id": "proj-2",
+   "slug": "phase-ii-emergency-response-project-in-gedaref-state-2",
+   "title_en": "Phase II Emergency Response Project in Gedaref State",
+   "title_ar": "المرحلة الثانية من مشروع الاستجابة الطارئة في ولاية القضارف",
+   "donor": "German Relief Organization (ASB)",
+   "donor_ar": "منظمة الإغاثة الألمانية (ASB)",
+   "status": "completed",
+   "sectors": [
+    "emergencies"
+   ],
+   "states": [
+    "Gedaref"
+   ],
+   "localities": [],
+   "beneficiaries": 3600,
+   "budget": 115000,
+   "currency": "USD",
+   "start": "",
+   "end": "2025-11-14",
+   "summary_en": "Phase II Emergency Response Project in Gedaref State. Funded by German Relief Organization (ASB). Implementation period 2025-11-14. Status: Completed.",
+   "summary_ar": "المرحلة الثانية من مشروع الاستجابة الطارئة في ولاية القضارف. بتمويل من منظمة الإغاثة الألمانية (ASB). فترة التنفيذ 2025-11-14. الحالة: مكتمل.",
+   "objectives_en": [],
+   "objectives_ar": [],
+   "results_en": [],
+   "results_ar": [],
+   "indicators_en": [],
+   "indicators_ar": [],
+   "image": "",
+   "published": true,
+   "featured": true,
+   "source": "PANCARE organizational profile (approved budgets, dates and statuses)"
+  },
+  {
+   "id": "proj-3",
+   "slug": "mitigating-famine-in-sudan-support-to-smallholder-farming-and-pastoral-3",
+   "title_en": "Mitigating Famine in Sudan: Support to Smallholder Farming and Pastoral Households Affected by Conflict in Sennar State",
+   "title_ar": "التخفيف من المجاعة في السودان: دعم الأسر المزارعة والرعوية صغيرة الحيازة المتأثرة بالنزاع في ولاية سنار",
+   "donor": "FAO",
+   "donor_ar": "الفاو",
+   "status": "completed",
+   "sectors": [
+    "nutrition",
+    "fsl"
+   ],
+   "states": [
+    "Sennar"
+   ],
+   "localities": [],
+   "beneficiaries": 34800,
+   "budget": 49760,
+   "currency": "USD",
+   "start": "",
+   "end": "2025-06-30",
+   "summary_en": "Mitigating Famine in Sudan: Support to Smallholder Farming and Pastoral Households Affected by Conflict in Sennar State. Funded by FAO. Implementation period 2025-06-30. Status: Completed.",
+   "summary_ar": "التخفيف من المجاعة في السودان: دعم الأسر المزارعة والرعوية صغيرة الحيازة المتأثرة بالنزاع في ولاية سنار. بتمويل من الفاو. فترة التنفيذ 2025-06-30. الحالة: مكتمل.",
+   "objectives_en": [],
+   "objectives_ar": [],
+   "results_en": [],
+   "results_ar": [],
+   "indicators_en": [],
+   "indicators_ar": [],
+   "image": "",
+   "published": true,
+   "featured": true,
+   "source": "PANCARE organizational profile (approved budgets, dates and statuses)"
+  },
+  {
+   "id": "proj-4",
+   "slug": "support-to-strategically-selected-health-facilities-during-the-current-4",
+   "title_en": "Support to Strategically Selected Health Facilities during the Current Crisis to Ensure Service Continuity (Sennar)",
+   "title_ar": "دعم المرافق الصحية المختارة استراتيجيًا خلال الأزمة الحالية لضمان استمرارية الخدمات (سنار)",
+   "donor": "WHO",
+   "donor_ar": "منظمة الصحة العالمية",
+   "status": "completed",
+   "sectors": [
+    "health"
+   ],
+   "states": [
+    "Sennar"
+   ],
+   "localities": [],
+   "beneficiaries": 1402265,
+   "budget": 147641,
+   "currency": "USD",
+   "start": "",
+   "end": "2025-05-31",
+   "summary_en": "Support to Strategically Selected Health Facilities during the Current Crisis to Ensure Service Continuity (Sennar). Funded by WHO. Implementation period 2025-05-31. Status: Completed.",
+   "summary_ar": "دعم المرافق الصحية المختارة استراتيجيًا خلال الأزمة الحالية لضمان استمرارية الخدمات (سنار). بتمويل من منظمة الصحة العالمية. فترة التنفيذ 2025-05-31. الحالة: مكتمل.",
+   "objectives_en": [],
+   "objectives_ar": [],
+   "results_en": [],
+   "results_ar": [],
+   "indicators_en": [],
+   "indicators_ar": [],
+   "image": "",
+   "published": true,
+   "featured": false,
+   "source": "PANCARE organizational profile (approved budgets, dates and statuses)"
+  },
+  {
+   "id": "proj-5",
+   "slug": "integrated-multi-sector-life-saving-assistance-for-conflict-affected-a-5",
+   "title_en": "Integrated Multi-Sector Life-Saving Assistance for Conflict-Affected and Famine-Risk Communities in Sennar",
+   "title_ar": "المساعدة المتكاملة متعددة القطاعات المنقذة للحياة للمجتمعات المتأثرة بالنزاع والمعرضة لخطر المجاعة في سنار",
+   "donor": "Sudan Humanitarian Fund",
+   "donor_ar": "صندوق السودان الإنساني",
+   "status": "ongoing",
+   "sectors": [
+    "nutrition"
+   ],
+   "states": [
+    "Sennar"
+   ],
+   "localities": [],
+   "beneficiaries": 5600,
+   "budget": 350000,
+   "currency": "USD",
+   "start": "",
+   "end": "2026-06-21",
+   "summary_en": "Integrated Multi-Sector Life-Saving Assistance for Conflict-Affected and Famine-Risk Communities in Sennar. Funded by Sudan Humanitarian Fund. Implementation period 2026-06-21. Status: Ongoing.",
+   "summary_ar": "المساعدة المتكاملة متعددة القطاعات المنقذة للحياة للمجتمعات المتأثرة بالنزاع والمعرضة لخطر المجاعة في سنار. بتمويل من صندوق السودان الإنساني. فترة التنفيذ 2026-06-21. الحالة: جاري.",
+   "objectives_en": [],
+   "objectives_ar": [],
+   "results_en": [],
+   "results_ar": [],
+   "indicators_en": [],
+   "indicators_ar": [],
+   "image": "",
+   "published": true,
+   "featured": false,
+   "source": "PANCARE organizational profile (approved budgets, dates and statuses)"
+  },
+  {
+   "id": "proj-6",
+   "slug": "emergency-wash-services-to-respond-to-cholera-outbreak-in-sennar-state-6",
+   "title_en": "Emergency WASH Services to Respond to Cholera Outbreak in Sennar State (Abu Hujar and Al-Dali areas)",
+   "title_ar": "خدمات المياه والإصحاح البيئي والنظافة الطارئة للاستجابة لتفشي الكوليرا في ولاية سنار (منطقتا أبو حجار والدالي)",
+   "donor": "UNICEF",
+   "donor_ar": "اليونيسف",
+   "status": "completed",
+   "sectors": [
+    "wash"
+   ],
+   "states": [
+    "Sennar"
+   ],
+   "localities": [
+    "Abu Hujar",
+    "Ad Dali"
+   ],
+   "beneficiaries": 156077,
+   "budget": 85224,
+   "currency": "USD",
+   "start": "",
+   "end": "2025-11-30",
+   "summary_en": "Emergency WASH Services to Respond to Cholera Outbreak in Sennar State (Abu Hujar and Al-Dali areas). Funded by UNICEF. Implementation period 2025-11-30. Status: Completed.",
+   "summary_ar": "خدمات المياه والإصحاح البيئي والنظافة الطارئة للاستجابة لتفشي الكوليرا في ولاية سنار (منطقتا أبو حجار والدالي). بتمويل من اليونيسف. فترة التنفيذ 2025-11-30. الحالة: مكتمل.",
+   "objectives_en": [],
+   "objectives_ar": [],
+   "results_en": [],
+   "results_ar": [],
+   "indicators_en": [],
+   "indicators_ar": [],
+   "image": "",
+   "published": true,
+   "featured": false,
+   "source": "PANCARE organizational profile (approved budgets, dates and statuses)"
+  },
+  {
+   "id": "proj-7",
+   "slug": "support-to-strategically-selected-health-facilities-during-the-current-7",
+   "title_en": "Support to Strategically Selected Health Facilities during the Current Crisis (GLOA support for basic health package at Sennar Hospital, SHARE project)",
+   "title_ar": "دعم المرافق الصحية المختارة استراتيجيًا خلال الأزمة الحالية (دعم GLOA للحزمة الصحية الأساسية في مستشفى سنار، مشروع SHARE)",
+   "donor": "WHO & World Bank",
+   "donor_ar": "منظمة الصحة العالمية و البنك الدولي",
+   "status": "ongoing",
+   "sectors": [
+    "health"
+   ],
+   "states": [
+    "Sennar"
+   ],
+   "localities": [],
+   "beneficiaries": 156077,
+   "budget": 443317,
+   "currency": "USD",
+   "start": "",
+   "end": "2026-12-31",
+   "summary_en": "Support to Strategically Selected Health Facilities during the Current Crisis (GLOA support for basic health package at Sennar Hospital, SHARE project). Funded by WHO & World Bank. Implementation period 2026-12-31. Status: Ongoing.",
+   "summary_ar": "دعم المرافق الصحية المختارة استراتيجيًا خلال الأزمة الحالية (دعم GLOA للحزمة الصحية الأساسية في مستشفى سنار، مشروع SHARE). بتمويل من منظمة الصحة العالمية و البنك الدولي. فترة التنفيذ 2026-12-31. الحالة: جاري.",
+   "objectives_en": [],
+   "objectives_ar": [],
+   "results_en": [],
+   "results_ar": [],
+   "indicators_en": [],
+   "indicators_ar": [],
+   "image": "",
+   "published": true,
+   "featured": false,
+   "source": "PANCARE organizational profile (approved budgets, dates and statuses)"
+  },
+  {
+   "id": "proj-8",
+   "slug": "provision-of-integrated-health-and-nutrition-life-saving-interventions-8",
+   "title_en": "Provision of Integrated Health and Nutrition Life-Saving Interventions in Blue Nile and Sennar States (SHARE project)",
+   "title_ar": "توفير تدخلات صحية وتغذوية متكاملة منقذة للحياة في ولايتي النيل الأزرق وسنار (مشروع SHARE)",
+   "donor": "UNICEF & World Bank",
+   "donor_ar": "اليونيسف و البنك الدولي",
+   "status": "ongoing",
+   "sectors": [
+    "nutrition",
+    "health"
+   ],
+   "states": [
+    "Blue Nile",
+    "Sennar"
+   ],
+   "localities": [],
+   "beneficiaries": 845525,
+   "budget": 1850206,
+   "currency": "USD",
+   "start": "",
+   "end": "2026-04-19",
+   "summary_en": "Provision of Integrated Health and Nutrition Life-Saving Interventions in Blue Nile and Sennar States (SHARE project). Funded by UNICEF & World Bank. Implementation period 2026-04-19. Status: Ongoing.",
+   "summary_ar": "توفير تدخلات صحية وتغذوية متكاملة منقذة للحياة في ولايتي النيل الأزرق وسنار (مشروع SHARE). بتمويل من اليونيسف و البنك الدولي. فترة التنفيذ 2026-04-19. الحالة: جاري.",
+   "objectives_en": [],
+   "objectives_ar": [],
+   "results_en": [],
+   "results_ar": [],
+   "indicators_en": [],
+   "indicators_ar": [],
+   "image": "",
+   "published": true,
+   "featured": false,
+   "source": "PANCARE organizational profile (approved budgets, dates and statuses)"
+  },
+  {
+   "id": "proj-9",
+   "slug": "emergency-agricultural-inputs-capacity-building-cash-assistance-and-pa-9",
+   "title_en": "Emergency agricultural inputs, capacity building, cash assistance and payment receipts for the most vulnerable households in Sennar State",
+   "title_ar": "مدخلات زراعية طارئة وبناء القدرات ومساعدات نقدية وإيصالات دفع للأسر الأشد ضعفًا في ولاية سنار",
+   "donor": "FAO",
+   "donor_ar": "الفاو",
+   "status": "completed",
+   "sectors": [
+    "fsl"
+   ],
+   "states": [
+    "Sennar"
+   ],
+   "localities": [],
+   "beneficiaries": 5600,
+   "budget": 81250,
+   "currency": "USD",
+   "start": "",
+   "end": "2025-12-01",
+   "summary_en": "Emergency agricultural inputs, capacity building, cash assistance and payment receipts for the most vulnerable households in Sennar State. Funded by FAO. Implementation period 2025-12-01. Status: Completed.",
+   "summary_ar": "مدخلات زراعية طارئة وبناء القدرات ومساعدات نقدية وإيصالات دفع للأسر الأشد ضعفًا في ولاية سنار. بتمويل من الفاو. فترة التنفيذ 2025-12-01. الحالة: مكتمل.",
+   "objectives_en": [],
+   "objectives_ar": [],
+   "results_en": [],
+   "results_ar": [],
+   "indicators_en": [],
+   "indicators_ar": [],
+   "image": "",
+   "published": true,
+   "featured": false,
+   "source": "PANCARE organizational profile (approved budgets, dates and statuses)"
+  },
+  {
+   "id": "proj-10",
+   "slug": "support-to-strategically-selected-health-facilities-during-the-current-10",
+   "title_en": "Support to Strategically Selected Health Facilities during the Current Crisis: GLOA support to strengthen emergency and primary health services at Al-Tamayoz and Bir Al-Walidin Hospitals in Khartoum State",
+   "title_ar": "دعم المرافق الصحية المختارة استراتيجيًا خلال الأزمة الحالية: دعم GLOA لتعزيز الخدمات الصحية الطارئة والأولية في مستشفيي التميّز وبرّ الوالدين بولاية الخرطوم",
+   "donor": "WHO",
+   "donor_ar": "منظمة الصحة العالمية",
+   "status": "ongoing",
+   "sectors": [
+    "health"
+   ],
+   "states": [
+    "Khartoum"
+   ],
+   "localities": [],
+   "beneficiaries": 5600,
+   "budget": 98965,
+   "currency": "USD",
+   "start": "",
+   "end": "2026-02-28",
+   "summary_en": "Support to Strategically Selected Health Facilities during the Current Crisis: GLOA support to strengthen emergency and primary health services at Al-Tamayoz and Bir Al-Walidin Hospitals in Khartoum State. Funded by WHO. Implementation period 2026-02-28. Status: Ongoing.",
+   "summary_ar": "دعم المرافق الصحية المختارة استراتيجيًا خلال الأزمة الحالية: دعم GLOA لتعزيز الخدمات الصحية الطارئة والأولية في مستشفيي التميّز وبرّ الوالدين بولاية الخرطوم. بتمويل من منظمة الصحة العالمية. فترة التنفيذ 2026-02-28. الحالة: جاري.",
+   "objectives_en": [],
+   "objectives_ar": [],
+   "results_en": [],
+   "results_ar": [],
+   "indicators_en": [],
+   "indicators_ar": [],
+   "image": "",
+   "published": true,
+   "featured": false,
+   "source": "PANCARE organizational profile (approved budgets, dates and statuses)"
+  },
+  {
+   "id": "proj-11",
+   "slug": "integrated-water-and-land-management-to-mitigate-conflicts-in-gedaref--11",
+   "title_en": "Integrated Water and Land Management to Mitigate Conflicts in Gedaref State",
+   "title_ar": "الإدارة المتكاملة للمياه والأراضي للحد من النزاعات في ولاية القضارف",
+   "donor": "IOM",
+   "donor_ar": "المنظمة الدولية للهجرة",
+   "status": "ongoing",
+   "sectors": [
+    "wash"
+   ],
+   "states": [
+    "Gedaref"
+   ],
+   "localities": [],
+   "beneficiaries": 12000,
+   "budget": 295620,
+   "currency": "USD",
+   "start": "2025-12",
+   "end": "2026-03-31",
+   "summary_en": "Integrated Water and Land Management to Mitigate Conflicts in Gedaref State. Funded by IOM. Implementation period 2025-12 – 2026-03-31. Status: Ongoing.",
+   "summary_ar": "الإدارة المتكاملة للمياه والأراضي للحد من النزاعات في ولاية القضارف. بتمويل من المنظمة الدولية للهجرة. فترة التنفيذ 2025-12 – 2026-03-31. الحالة: جاري.",
+   "objectives_en": [],
+   "objectives_ar": [],
+   "results_en": [],
+   "results_ar": [],
+   "indicators_en": [],
+   "indicators_ar": [],
+   "image": "",
+   "published": true,
+   "featured": false,
+   "source": "PANCARE organizational profile (approved budgets, dates and statuses)"
+  },
+  {
+   "id": "proj-12",
+   "slug": "integrated-health-response-to-dengue-fever-cholera-and-malaria-outbrea-12",
+   "title_en": "Integrated Health Response to Dengue Fever, Cholera, and Malaria Outbreaks in Khartoum and Aljazeera States",
+   "title_ar": "الاستجابة الصحية المتكاملة لتفشي حمى الضنك والكوليرا والملاريا في ولايتي الخرطوم والجزيرة",
+   "donor": "Plan Sudan",
+   "donor_ar": "بلان السودان",
+   "status": "completed",
+   "sectors": [
+    "wash",
+    "health"
+   ],
+   "states": [
+    "Khartoum"
+   ],
+   "localities": [],
+   "beneficiaries": 0,
+   "budget": 27777.44,
+   "currency": "USD",
+   "start": "",
+   "end": "2026-06-30",
+   "summary_en": "Integrated Health Response to Dengue Fever, Cholera, and Malaria Outbreaks in Khartoum and Aljazeera States. Funded by Plan Sudan. Implementation period 2026-06-30. Status: Completed.",
+   "summary_ar": "الاستجابة الصحية المتكاملة لتفشي حمى الضنك والكوليرا والملاريا في ولايتي الخرطوم والجزيرة. بتمويل من بلان السودان. فترة التنفيذ 2026-06-30. الحالة: مكتمل.",
+   "objectives_en": [],
+   "objectives_ar": [],
+   "results_en": [],
+   "results_ar": [],
+   "indicators_en": [],
+   "indicators_ar": [],
+   "image": "",
+   "published": true,
+   "featured": false,
+   "source": "PANCARE organizational profile (approved budgets, dates and statuses)"
+  },
+  {
+   "id": "proj-13",
+   "slug": "lifesaving-health-and-nutrition-assistance-to-crisis-affected-populati-13",
+   "title_en": "Lifesaving Health and Nutrition Assistance to Crisis Affected Populations in Sudan",
+   "title_ar": "المساعدة الصحية والتغذوية المنقذة للحياة للسكان المتأثرين بالأزمة في السودان",
+   "donor": "SCI",
+   "donor_ar": "منظمة إنقاذ الطفولة الدولية (SCI)",
+   "status": "ongoing",
+   "sectors": [
+    "nutrition",
+    "health"
+   ],
+   "states": [],
+   "localities": [],
+   "beneficiaries": 0,
+   "budget": 72516.4,
+   "currency": "USD",
+   "start": "2026-06-01",
+   "end": "2026-11-03",
+   "summary_en": "Lifesaving Health and Nutrition Assistance to Crisis Affected Populations in Sudan. Funded by SCI. Implementation period 2026-06-01 – 2026-11-03. Status: Ongoing.",
+   "summary_ar": "المساعدة الصحية والتغذوية المنقذة للحياة للسكان المتأثرين بالأزمة في السودان. بتمويل من منظمة إنقاذ الطفولة الدولية (SCI). فترة التنفيذ 2026-06-01 – 2026-11-03. الحالة: جاري.",
+   "objectives_en": [],
+   "objectives_ar": [],
+   "results_en": [],
+   "results_ar": [],
+   "indicators_en": [],
+   "indicators_ar": [],
+   "image": "",
+   "published": true,
+   "featured": false,
+   "source": "PANCARE organizational profile (approved budgets, dates and statuses)"
+  },
+  {
+   "id": "proj-14",
+   "slug": "integrated-health-and-nutrition-interventions-in-blue-nile-and-sennar--14",
+   "title_en": "Integrated Health and Nutrition Interventions in Blue Nile and Sennar, with MCCT+ cash and integrated social protection for lactating and pregnant women and infants under 2",
+   "title_ar": "التدخلات الصحية والتغذوية المتكاملة في النيل الأزرق وسنار، مع MCCT+: خدمات نقدية وحماية اجتماعية متكاملة للنساء الحوامل والمرضعات وأطفالهن دون سن الثانية",
+   "donor": "UNICEF",
+   "donor_ar": "اليونيسف",
+   "status": "ongoing",
+   "sectors": [
+    "nutrition",
+    "protection",
+    "health"
+   ],
+   "states": [
+    "Blue Nile",
+    "Sennar"
+   ],
+   "localities": [],
+   "beneficiaries": 0,
+   "budget": 3486188.76,
+   "currency": "USD",
+   "start": "2026-04-12",
+   "end": "2026-04-12",
+   "summary_en": "Integrated Health and Nutrition Interventions in Blue Nile and Sennar, with MCCT+ cash and integrated social protection for lactating and pregnant women and infants under 2. Funded by UNICEF. Implementation period 2026-04-12 – 2026-04-12. Status: Ongoing.",
+   "summary_ar": "التدخلات الصحية والتغذوية المتكاملة في النيل الأزرق وسنار، مع MCCT+: خدمات نقدية وحماية اجتماعية متكاملة للنساء الحوامل والمرضعات وأطفالهن دون سن الثانية. بتمويل من اليونيسف. فترة التنفيذ 2026-04-12 – 2026-04-12. الحالة: جاري.",
+   "objectives_en": [],
+   "objectives_ar": [],
+   "results_en": [],
+   "results_ar": [],
+   "indicators_en": [],
+   "indicators_ar": [],
+   "image": "",
+   "published": true,
+   "featured": false,
+   "source": "PANCARE organizational profile (approved budgets, dates and statuses)"
+  }
+ ],
+ "albums": [
+  {
+   "id": "alb-identity",
+   "slug": "institutional-identity",
+   "title_en": "Institutional identity",
+   "title_ar": "الهوية المؤسسية",
+   "desc_en": "The PANCARE logo and institutional board supplied by the organization.",
+   "desc_ar": "شعار بانكير واللوحة المؤسسية المقدمة من المنظمة.",
+   "cover": "/media/logo-mark.png",
+   "category": "identity",
+   "state": "",
+   "date": "2026-01-01",
+   "published": true,
+   "order": 1
+  },
+  {
+   "id": "alb-partners",
+   "slug": "partners-and-recognition",
+   "title_en": "Partners and recognition",
+   "title_ar": "الشركاء والتقدير",
+   "desc_en": "Partnership and recognition materials supplied by the organization.",
+   "desc_ar": "مواد الشراكة والتقدير المقدمة من المنظمة.",
+   "cover": "/media/partners-poster.jpg",
+   "category": "partners",
+   "state": "",
+   "date": "2026-01-01",
+   "published": true,
+   "order": 2
+  }
+ ],
+ "images": [
+  {
+   "id": "img-1",
+   "album": "alb-identity",
+   "src": "/media/logo-mark.png",
+   "title_en": "PANCARE logo",
+   "title_ar": "شعار بانكير",
+   "caption_en": "Official PANCARE logo mark.",
+   "caption_ar": "العلامة الرسمية لشعار بانكير.",
+   "date": "2026-01-01",
+   "state": "",
+   "sector": "identity",
+   "project": "",
+   "credit": "PANCARE supplied asset",
+   "order": 1,
+   "published": true
+  },
+  {
+   "id": "img-2",
+   "album": "alb-identity",
+   "src": "/img/logo-round.jpg",
+   "title_en": "PANCARE roundel",
+   "title_ar": "الشعار الدائري",
+   "caption_en": "Roundel version of the PANCARE logo.",
+   "caption_ar": "النسخة الدائرية من شعار بانكير.",
+   "date": "2026-01-01",
+   "state": "",
+   "sector": "identity",
+   "project": "",
+   "credit": "PANCARE supplied asset",
+   "order": 2,
+   "published": true
+  },
+  {
+   "id": "img-3",
+   "album": "alb-identity",
+   "src": "/media/infographic-board.jpg",
+   "title_en": "Institutional board",
+   "title_ar": "اللوحة المؤسسية",
+   "caption_en": "Institutional infographic supplied by PANCARE.",
+   "caption_ar": "لوحة معلومات مؤسسية مقدمة من بانكير.",
+   "date": "2026-01-01",
+   "state": "",
+   "sector": "identity",
+   "project": "",
+   "credit": "PANCARE supplied asset",
+   "order": 3,
+   "published": true
+  },
+  {
+   "id": "img-4",
+   "album": "alb-partners",
+   "src": "/media/partners-poster.jpg",
+   "title_en": "Partners and success",
+   "title_ar": "الشركاء والنجاح",
+   "caption_en": "Partnership poster supplied by PANCARE.",
+   "caption_ar": "ملصق الشراكة المقدم من بانكير.",
+   "date": "2026-01-01",
+   "state": "",
+   "sector": "partners",
+   "project": "",
+   "credit": "PANCARE supplied asset",
+   "order": 1,
+   "published": true
+  },
+  {
+   "id": "img-5",
+   "album": "alb-partners",
+   "src": "/media/partner-logo.jpg",
+   "title_en": "Partner logo",
+   "title_ar": "شعار شريك",
+   "caption_en": "Partner logo supplied with the organizational material.",
+   "caption_ar": "شعار شريك مقدم مع المواد المؤسسية.",
+   "date": "2026-01-01",
+   "state": "",
+   "sector": "partners",
+   "project": "",
+   "credit": "PANCARE supplied asset",
+   "order": 2,
+   "published": true
+  }
+ ],
+ "news": [],
+ "reports": [
+  {
+   "id": "doc-1",
+   "title_en": "PANCARE institutional document 1",
+   "title_ar": "وثيقة مؤسسية 1",
+   "year": "2026",
+   "type": "document",
+   "file": "/docs/pancare-document-1.pdf",
+   "project": "",
+   "donor": "",
+   "published": true
+  },
+  {
+   "id": "doc-2",
+   "title_en": "PANCARE institutional document 2",
+   "title_ar": "وثيقة مؤسسية 2",
+   "year": "2026",
+   "type": "document",
+   "file": "/docs/pancare-document-2.pdf",
+   "project": "",
+   "donor": "",
+   "published": true
+  },
+  {
+   "id": "doc-3",
+   "title_en": "PANCARE institutional document 3",
+   "title_ar": "وثيقة مؤسسية 3",
+   "year": "2026",
+   "type": "document",
+   "file": "/docs/pancare-document-3.pdf",
+   "project": "",
+   "donor": "",
+   "published": true
+  }
+ ],
+ "partners": [
+  {
+   "id": "partner-1",
+   "name_en": "Humanitarian Aid Commission (HAC)",
+   "name_ar": "مفوضية العون الإنساني",
+   "logo": "",
+   "type": "government",
+   "url": "",
+   "projects": [],
+   "published": true,
+   "order": 1
+  },
+  {
+   "id": "partner-2",
+   "name_en": "Commissioner of Refugees (COR)",
+   "name_ar": "المفوضية القومية للاجئين",
+   "logo": "",
+   "type": "government",
+   "url": "",
+   "projects": [],
+   "published": true,
+   "order": 2
+  },
+  {
+   "id": "partner-3",
+   "name_en": "Federal Ministry of Health",
+   "name_ar": "وزارة الصحة الاتحادية",
+   "logo": "",
+   "type": "government",
+   "url": "",
+   "projects": [],
+   "published": true,
+   "order": 3
+  },
+  {
+   "id": "partner-4",
+   "name_en": "Ministry of Education",
+   "name_ar": "وزارة التربية والتعليم",
+   "logo": "",
+   "type": "government",
+   "url": "",
+   "projects": [],
+   "published": true,
+   "order": 4
+  },
+  {
+   "id": "partner-5",
+   "name_en": "Ministry of Labour and Social Development",
+   "name_ar": "وزارة العمل والتنمية الاجتماعية",
+   "logo": "",
+   "type": "government",
+   "url": "",
+   "projects": [],
+   "published": true,
+   "order": 5
+  },
+  {
+   "id": "partner-6",
+   "name_en": "Ministry of Agriculture and Forests",
+   "name_ar": "وزارة الزراعة والغابات",
+   "logo": "",
+   "type": "government",
+   "url": "",
+   "projects": [],
+   "published": true,
+   "order": 6
+  },
+  {
+   "id": "partner-7",
+   "name_en": "National Council for Child Welfare",
+   "name_ar": "المجلس القومي لرعاية الطفولة",
+   "logo": "",
+   "type": "government",
+   "url": "",
+   "projects": [],
+   "published": true,
+   "order": 7
+  },
+  {
+   "id": "partner-8",
+   "name_en": "OCHA",
+   "name_ar": "مكتب تنسيق الشؤون الإنسانية",
+   "logo": "",
+   "type": "humanitarian",
+   "url": "",
+   "projects": [],
+   "published": true,
+   "order": 8
+  },
+  {
+   "id": "partner-9",
+   "name_en": "World Health Organization (WHO)",
+   "name_ar": "منظمة الصحة العالمية",
+   "logo": "",
+   "type": "humanitarian",
+   "url": "",
+   "projects": [],
+   "published": true,
+   "order": 9
+  },
+  {
+   "id": "partner-10",
+   "name_en": "UNFPA",
+   "name_ar": "صندوق الأمم المتحدة للسكان",
+   "logo": "",
+   "type": "humanitarian",
+   "url": "",
+   "projects": [],
+   "published": true,
+   "order": 10
+  },
+  {
+   "id": "partner-11",
+   "name_en": "UNICEF",
+   "name_ar": "اليونيسف",
+   "logo": "",
+   "type": "humanitarian",
+   "url": "",
+   "projects": [],
+   "published": true,
+   "order": 11
+  },
+  {
+   "id": "partner-12",
+   "name_en": "The World Bank",
+   "name_ar": "البنك الدولي",
+   "logo": "",
+   "type": "humanitarian",
+   "url": "",
+   "projects": [],
+   "published": true,
+   "order": 12
+  },
+  {
+   "id": "partner-13",
+   "name_en": "WFP",
+   "name_ar": "برنامج الأغذية العالمي",
+   "logo": "",
+   "type": "humanitarian",
+   "url": "",
+   "projects": [],
+   "published": true,
+   "order": 13
+  },
+  {
+   "id": "partner-14",
+   "name_en": "UNHCR",
+   "name_ar": "المفوضية السامية لشؤون اللاجئين",
+   "logo": "",
+   "type": "humanitarian",
+   "url": "",
+   "projects": [],
+   "published": true,
+   "order": 14
+  },
+  {
+   "id": "partner-15",
+   "name_en": "Sudan Humanitarian Fund (SHF)",
+   "name_ar": "صندوق السودان الإنساني",
+   "logo": "",
+   "type": "humanitarian",
+   "url": "",
+   "projects": [],
+   "published": true,
+   "order": 15
+  },
+  {
+   "id": "partner-16",
+   "name_en": "UNDP",
+   "name_ar": "برنامج الأمم المتحدة الإنمائي",
+   "logo": "",
+   "type": "humanitarian",
+   "url": "",
+   "projects": [],
+   "published": true,
+   "order": 16
+  },
+  {
+   "id": "partner-17",
+   "name_en": "FAO",
+   "name_ar": "منظمة الأغذية والزراعة",
+   "logo": "",
+   "type": "humanitarian",
+   "url": "",
+   "projects": [],
+   "published": true,
+   "order": 17
+  },
+  {
+   "id": "partner-18",
+   "name_en": "UN CERF",
+   "name_ar": "الصندوق المركزي للاستجابة للطوارئ",
+   "logo": "",
+   "type": "humanitarian",
+   "url": "",
+   "projects": [],
+   "published": true,
+   "order": 18
+  },
+  {
+   "id": "partner-19",
+   "name_en": "IOM",
+   "name_ar": "المنظمة الدولية للهجرة",
+   "logo": "",
+   "type": "humanitarian",
+   "url": "",
+   "projects": [],
+   "published": true,
+   "order": 19
+  },
+  {
+   "id": "partner-20",
+   "name_en": "Plan International",
+   "name_ar": "بلان الدولية",
+   "logo": "",
+   "type": "humanitarian",
+   "url": "",
+   "projects": [],
+   "published": true,
+   "order": 20
+  },
+  {
+   "id": "partner-21",
+   "name_en": "World Vision",
+   "name_ar": "وورلد فيجن",
+   "logo": "",
+   "type": "humanitarian",
+   "url": "",
+   "projects": [],
+   "published": true,
+   "order": 21
+  },
+  {
+   "id": "partner-22",
+   "name_en": "Save the Children",
+   "name_ar": "منظمة إنقاذ الطفولة",
+   "logo": "",
+   "type": "humanitarian",
+   "url": "",
+   "projects": [],
+   "published": true,
+   "order": 22
+  },
+  {
+   "id": "partner-23",
+   "name_en": "Médecins Sans Frontières",
+   "name_ar": "أطباء بلا حدود",
+   "logo": "",
+   "type": "humanitarian",
+   "url": "",
+   "projects": [],
+   "published": true,
+   "order": 23
+  },
+  {
+   "id": "partner-24",
+   "name_en": "Muslim Aid",
+   "name_ar": "المسلم إيد",
+   "logo": "",
+   "type": "humanitarian",
+   "url": "",
+   "projects": [],
+   "published": true,
+   "order": 24
+  },
+  {
+   "id": "partner-25",
+   "name_en": "GOAL",
+   "name_ar": "منظمة جول",
+   "logo": "",
+   "type": "humanitarian",
+   "url": "",
+   "projects": [],
+   "published": true,
+   "order": 25
+  },
+  {
+   "id": "partner-26",
+   "name_en": "Vétérinaires Sans Frontières Germany",
+   "name_ar": "أطباء بيطريون بلا حدود – ألمانيا",
+   "logo": "",
+   "type": "humanitarian",
+   "url": "",
+   "projects": [],
+   "published": true,
+   "order": 26
+  },
+  {
+   "id": "partner-27",
+   "name_en": "ASB – Arbeiter-Samariter-Bund",
+   "name_ar": "منظمة الإغاثة الألمانية (ASB)",
+   "logo": "",
+   "type": "humanitarian",
+   "url": "",
+   "projects": [],
+   "published": true,
+   "order": 27
+  },
+  {
+   "id": "partner-28",
+   "name_en": "S.T.A.C.O",
+   "name_ar": "منظمة ستاكو",
+   "logo": "",
+   "type": "humanitarian",
+   "url": "",
+   "projects": [],
+   "published": true,
+   "order": 28
+  }
+ ],
+ "locations": [
+  {
+   "id": "loc-proj-1-blue-nile",
+   "name_en": "Blue Nile — Phase II of the Integrated Life-Saving Interventions in Heal",
+   "name_ar": "النيل الأزرق — المرحلة الثانية من التدخلات المتكاملة المنقذة للحياة في مجال",
+   "type": "project_site",
+   "state": "Blue Nile",
+   "state_ar": "النيل الأزرق",
+   "locality": "",
+   "lat": 11.29746,
+   "lng": 34.12761,
+   "project": "proj-1",
+   "sectors": [
+    "nutrition",
+    "health"
+   ],
+   "precision": "admin_centroid",
+   "activities_en": "",
+   "activities_ar": "",
+   "updated": "2026-12-05",
+   "published": true
+  },
+  {
+   "id": "loc-proj-1-sennar",
+   "name_en": "Sennar — Phase II of the Integrated Life-Saving Interventions in Heal",
+   "name_ar": "سنار — المرحلة الثانية من التدخلات المتكاملة المنقذة للحياة في مجال",
+   "type": "project_site",
+   "state": "Sennar",
+   "state_ar": "سنار",
+   "locality": "",
+   "lat": 12.9072,
+   "lng": 34.04283,
+   "project": "proj-1",
+   "sectors": [
+    "nutrition",
+    "health"
+   ],
+   "precision": "admin_centroid",
+   "activities_en": "",
+   "activities_ar": "",
+   "updated": "2026-12-05",
+   "published": true
+  },
+  {
+   "id": "loc-proj-2-gedaref",
+   "name_en": "Gedaref — Phase II Emergency Response Project in Gedaref State",
+   "name_ar": "القضارف — المرحلة الثانية من مشروع الاستجابة الطارئة في ولاية القضارف",
+   "type": "project_site",
+   "state": "Gedaref",
+   "state_ar": "القضارف",
+   "locality": "",
+   "lat": 14.15238,
+   "lng": 35.10617,
+   "project": "proj-2",
+   "sectors": [
+    "emergencies"
+   ],
+   "precision": "admin_centroid",
+   "activities_en": "",
+   "activities_ar": "",
+   "updated": "2026-12-05",
+   "published": true
+  },
+  {
+   "id": "loc-proj-3-sennar",
+   "name_en": "Sennar — Mitigating Famine in Sudan: Support to Smallholder Farming a",
+   "name_ar": "سنار — التخفيف من المجاعة في السودان: دعم الأسر المزارعة والرعوية ص",
+   "type": "project_site",
+   "state": "Sennar",
+   "state_ar": "سنار",
+   "locality": "",
+   "lat": 12.9072,
+   "lng": 34.04283,
+   "project": "proj-3",
+   "sectors": [
+    "nutrition",
+    "fsl"
+   ],
+   "precision": "admin_centroid",
+   "activities_en": "",
+   "activities_ar": "",
+   "updated": "2026-12-05",
+   "published": true
+  },
+  {
+   "id": "loc-proj-4-sennar",
+   "name_en": "Sennar — Support to Strategically Selected Health Facilities during t",
+   "name_ar": "سنار — دعم المرافق الصحية المختارة استراتيجيًا خلال الأزمة الحالية ",
+   "type": "project_site",
+   "state": "Sennar",
+   "state_ar": "سنار",
+   "locality": "",
+   "lat": 12.9072,
+   "lng": 34.04283,
+   "project": "proj-4",
+   "sectors": [
+    "health"
+   ],
+   "precision": "admin_centroid",
+   "activities_en": "",
+   "activities_ar": "",
+   "updated": "2026-12-05",
+   "published": true
+  },
+  {
+   "id": "loc-proj-5-sennar",
+   "name_en": "Sennar — Integrated Multi-Sector Life-Saving Assistance for Conflict-",
+   "name_ar": "سنار — المساعدة المتكاملة متعددة القطاعات المنقذة للحياة للمجتمعات ",
+   "type": "project_site",
+   "state": "Sennar",
+   "state_ar": "سنار",
+   "locality": "",
+   "lat": 12.9072,
+   "lng": 34.04283,
+   "project": "proj-5",
+   "sectors": [
+    "nutrition"
+   ],
+   "precision": "admin_centroid",
+   "activities_en": "",
+   "activities_ar": "",
+   "updated": "2026-12-05",
+   "published": true
+  },
+  {
+   "id": "loc-proj-6-sennar",
+   "name_en": "Sennar — Emergency WASH Services to Respond to Cholera Outbreak in Se",
+   "name_ar": "سنار — خدمات المياه والإصحاح البيئي والنظافة الطارئة للاستجابة لتفش",
+   "type": "project_site",
+   "state": "Sennar",
+   "state_ar": "سنار",
+   "locality": "",
+   "lat": 12.9072,
+   "lng": 34.04283,
+   "project": "proj-6",
+   "sectors": [
+    "wash"
+   ],
+   "precision": "admin_centroid",
+   "activities_en": "",
+   "activities_ar": "",
+   "updated": "2026-12-05",
+   "published": true
+  },
+  {
+   "id": "loc-proj-7-sennar",
+   "name_en": "Sennar — Support to Strategically Selected Health Facilities during t",
+   "name_ar": "سنار — دعم المرافق الصحية المختارة استراتيجيًا خلال الأزمة الحالية ",
+   "type": "project_site",
+   "state": "Sennar",
+   "state_ar": "سنار",
+   "locality": "",
+   "lat": 12.9072,
+   "lng": 34.04283,
+   "project": "proj-7",
+   "sectors": [
+    "health"
+   ],
+   "precision": "admin_centroid",
+   "activities_en": "",
+   "activities_ar": "",
+   "updated": "2026-12-05",
+   "published": true
+  },
+  {
+   "id": "loc-proj-8-blue-nile",
+   "name_en": "Blue Nile — Provision of Integrated Health and Nutrition Life-Saving Int",
+   "name_ar": "النيل الأزرق — توفير تدخلات صحية وتغذوية متكاملة منقذة للحياة في ولايتي الن",
+   "type": "project_site",
+   "state": "Blue Nile",
+   "state_ar": "النيل الأزرق",
+   "locality": "",
+   "lat": 11.29746,
+   "lng": 34.12761,
+   "project": "proj-8",
+   "sectors": [
+    "nutrition",
+    "health"
+   ],
+   "precision": "admin_centroid",
+   "activities_en": "",
+   "activities_ar": "",
+   "updated": "2026-12-05",
+   "published": true
+  },
+  {
+   "id": "loc-proj-8-sennar",
+   "name_en": "Sennar — Provision of Integrated Health and Nutrition Life-Saving Int",
+   "name_ar": "سنار — توفير تدخلات صحية وتغذوية متكاملة منقذة للحياة في ولايتي الن",
+   "type": "project_site",
+   "state": "Sennar",
+   "state_ar": "سنار",
+   "locality": "",
+   "lat": 12.9072,
+   "lng": 34.04283,
+   "project": "proj-8",
+   "sectors": [
+    "nutrition",
+    "health"
+   ],
+   "precision": "admin_centroid",
+   "activities_en": "",
+   "activities_ar": "",
+   "updated": "2026-12-05",
+   "published": true
+  },
+  {
+   "id": "loc-proj-9-sennar",
+   "name_en": "Sennar — Emergency agricultural inputs, capacity building, cash assis",
+   "name_ar": "سنار — مدخلات زراعية طارئة وبناء القدرات ومساعدات نقدية وإيصالات دف",
+   "type": "project_site",
+   "state": "Sennar",
+   "state_ar": "سنار",
+   "locality": "",
+   "lat": 12.9072,
+   "lng": 34.04283,
+   "project": "proj-9",
+   "sectors": [
+    "fsl"
+   ],
+   "precision": "admin_centroid",
+   "activities_en": "",
+   "activities_ar": "",
+   "updated": "2026-12-05",
+   "published": true
+  },
+  {
+   "id": "loc-proj-10-khartoum",
+   "name_en": "Khartoum — Support to Strategically Selected Health Facilities during t",
+   "name_ar": "الخرطوم — دعم المرافق الصحية المختارة استراتيجيًا خلال الأزمة الحالية:",
+   "type": "project_site",
+   "state": "Khartoum",
+   "state_ar": "الخرطوم",
+   "locality": "",
+   "lat": 15.85132,
+   "lng": 32.84301,
+   "project": "proj-10",
+   "sectors": [
+    "health"
+   ],
+   "precision": "admin_centroid",
+   "activities_en": "",
+   "activities_ar": "",
+   "updated": "2026-12-05",
+   "published": true
+  },
+  {
+   "id": "loc-proj-11-gedaref",
+   "name_en": "Gedaref — Integrated Water and Land Management to Mitigate Conflicts i",
+   "name_ar": "القضارف — الإدارة المتكاملة للمياه والأراضي للحد من النزاعات في ولاية ",
+   "type": "project_site",
+   "state": "Gedaref",
+   "state_ar": "القضارف",
+   "locality": "",
+   "lat": 14.15238,
+   "lng": 35.10617,
+   "project": "proj-11",
+   "sectors": [
+    "wash"
+   ],
+   "precision": "admin_centroid",
+   "activities_en": "",
+   "activities_ar": "",
+   "updated": "2026-12-05",
+   "published": true
+  },
+  {
+   "id": "loc-proj-12-khartoum",
+   "name_en": "Khartoum — Integrated Health Response to Dengue Fever, Cholera, and Mal",
+   "name_ar": "الخرطوم — الاستجابة الصحية المتكاملة لتفشي حمى الضنك والكوليرا والملار",
+   "type": "project_site",
+   "state": "Khartoum",
+   "state_ar": "الخرطوم",
+   "locality": "",
+   "lat": 15.85132,
+   "lng": 32.84301,
+   "project": "proj-12",
+   "sectors": [
+    "wash",
+    "health"
+   ],
+   "precision": "admin_centroid",
+   "activities_en": "",
+   "activities_ar": "",
+   "updated": "2026-12-05",
+   "published": true
+  },
+  {
+   "id": "loc-proj-14-blue-nile",
+   "name_en": "Blue Nile — Integrated Health and Nutrition Interventions in Blue Nile a",
+   "name_ar": "النيل الأزرق — التدخلات الصحية والتغذوية المتكاملة في النيل الأزرق وسنار، م",
+   "type": "project_site",
+   "state": "Blue Nile",
+   "state_ar": "النيل الأزرق",
+   "locality": "",
+   "lat": 11.29746,
+   "lng": 34.12761,
+   "project": "proj-14",
+   "sectors": [
+    "nutrition",
+    "protection",
+    "health"
+   ],
+   "precision": "admin_centroid",
+   "activities_en": "",
+   "activities_ar": "",
+   "updated": "2026-12-05",
+   "published": true
+  },
+  {
+   "id": "loc-proj-14-sennar",
+   "name_en": "Sennar — Integrated Health and Nutrition Interventions in Blue Nile a",
+   "name_ar": "سنار — التدخلات الصحية والتغذوية المتكاملة في النيل الأزرق وسنار، م",
+   "type": "project_site",
+   "state": "Sennar",
+   "state_ar": "سنار",
+   "locality": "",
+   "lat": 12.9072,
+   "lng": 34.04283,
+   "project": "proj-14",
+   "sectors": [
+    "nutrition",
+    "protection",
+    "health"
+   ],
+   "precision": "admin_centroid",
+   "activities_en": "",
+   "activities_ar": "",
+   "updated": "2026-12-05",
+   "published": true
+  },
+  {
+   "id": "office-khartoum",
+   "name_en": "PANCARE office — Khartoum",
+   "name_ar": "مكتب بانكير — الخرطوم",
+   "type": "state_office",
+   "state": "Khartoum",
+   "state_ar": "الخرطوم",
+   "locality": "",
+   "lat": 15.85132,
+   "lng": 32.84301,
+   "project": "",
+   "sectors": [],
+   "precision": "admin_centroid",
+   "activities_en": "Fully furnished office with Starlink connectivity and solar-powered IT.",
+   "activities_ar": "مكتب مجهز بالكامل مع اتصال ستارلينك وتقنية تعمل بالطاقة الشمسية.",
+   "updated": "2026-01-01",
+   "published": true
+  },
+  {
+   "id": "office-red-sea",
+   "name_en": "PANCARE office — Red Sea",
+   "name_ar": "مكتب بانكير — البحر الأحمر",
+   "type": "state_office",
+   "state": "Red Sea",
+   "state_ar": "البحر الأحمر",
+   "locality": "",
+   "lat": 19.8416,
+   "lng": 35.70398,
+   "project": "",
+   "sectors": [],
+   "precision": "admin_centroid",
+   "activities_en": "Fully furnished office with Starlink connectivity and solar-powered IT.",
+   "activities_ar": "مكتب مجهز بالكامل مع اتصال ستارلينك وتقنية تعمل بالطاقة الشمسية.",
+   "updated": "2026-01-01",
+   "published": true
+  },
+  {
+   "id": "office-blue-nile",
+   "name_en": "PANCARE office — Blue Nile",
+   "name_ar": "مكتب بانكير — النيل الأزرق",
+   "type": "state_office",
+   "state": "Blue Nile",
+   "state_ar": "النيل الأزرق",
+   "locality": "",
+   "lat": 11.29746,
+   "lng": 34.12761,
+   "project": "",
+   "sectors": [],
+   "precision": "admin_centroid",
+   "activities_en": "Fully furnished office with Starlink connectivity and solar-powered IT.",
+   "activities_ar": "مكتب مجهز بالكامل مع اتصال ستارلينك وتقنية تعمل بالطاقة الشمسية.",
+   "updated": "2026-01-01",
+   "published": true
+  },
+  {
+   "id": "office-south-kordofan",
+   "name_en": "PANCARE office — South Kordofan",
+   "name_ar": "مكتب بانكير — جنوب كردفان",
+   "type": "state_office",
+   "state": "South Kordofan",
+   "state_ar": "جنوب كردفان",
+   "locality": "",
+   "lat": 11.29354,
+   "lng": 30.84798,
+   "project": "",
+   "sectors": [],
+   "precision": "admin_centroid",
+   "activities_en": "Fully furnished office with Starlink connectivity and solar-powered IT.",
+   "activities_ar": "مكتب مجهز بالكامل مع اتصال ستارلينك وتقنية تعمل بالطاقة الشمسية.",
+   "updated": "2026-01-01",
+   "published": true
+  },
+  {
+   "id": "office-gedaref",
+   "name_en": "PANCARE office — Gedaref",
+   "name_ar": "مكتب بانكير — القضارف",
+   "type": "state_office",
+   "state": "Gedaref",
+   "state_ar": "القضارف",
+   "locality": "",
+   "lat": 14.15238,
+   "lng": 35.10617,
+   "project": "",
+   "sectors": [],
+   "precision": "admin_centroid",
+   "activities_en": "Fully furnished office with Starlink connectivity and solar-powered IT.",
+   "activities_ar": "مكتب مجهز بالكامل مع اتصال ستارلينك وتقنية تعمل بالطاقة الشمسية.",
+   "updated": "2026-01-01",
+   "published": true
+  },
+  {
+   "id": "office-sennar",
+   "name_en": "PANCARE office — Sennar",
+   "name_ar": "مكتب بانكير — سنار",
+   "type": "state_office",
+   "state": "Sennar",
+   "state_ar": "سنار",
+   "locality": "",
+   "lat": 12.9072,
+   "lng": 34.04283,
+   "project": "",
+   "sectors": [],
+   "precision": "admin_centroid",
+   "activities_en": "Fully furnished office with Starlink connectivity and solar-powered IT.",
+   "activities_ar": "مكتب مجهز بالكامل مع اتصال ستارلينك وتقنية تعمل بالطاقة الشمسية.",
+   "updated": "2026-01-01",
+   "published": true
+  },
+  {
+   "id": "office-gezira",
+   "name_en": "PANCARE office — Gezira",
+   "name_ar": "مكتب بانكير — الجزيرة",
+   "type": "state_office",
+   "state": "Gezira",
+   "state_ar": "الجزيرة",
+   "locality": "",
+   "lat": 14.58949,
+   "lng": 33.27362,
+   "project": "",
+   "sectors": [],
+   "precision": "admin_centroid",
+   "activities_en": "Fully furnished office with Starlink connectivity and solar-powered IT.",
+   "activities_ar": "مكتب مجهز بالكامل مع اتصال ستارلينك وتقنية تعمل بالطاقة الشمسية.",
+   "updated": "2026-01-01",
+   "published": true
+  },
+  {
+   "id": "site-abu-hujar",
+   "name_en": "Abu Hujar — emergency WASH response",
+   "name_ar": "أبو حجار — استجابة المياه والإصحاح الطارئة",
+   "type": "project_site",
+   "state": "Sennar",
+   "state_ar": "سنار",
+   "locality": "Abu Hujar",
+   "locality_ar": "أبو حجار",
+   "lat": 12.6122,
+   "lng": 33.89529,
+   "project": "proj-6",
+   "sectors": [
+    "wash"
+   ],
+   "precision": "admin_centroid",
+   "activities_en": "Cholera outbreak response: emergency water supply, hygiene promotion and sanitation.",
+   "activities_ar": "الاستجابة لتفشي الكوليرا: إمدادات مياه طارئة وتعزيز النظافة والإصحاح.",
+   "updated": "2025-11-30",
+   "published": true
+  },
+  {
+   "id": "site-ad-dali",
+   "name_en": "Ad Dali — emergency WASH response",
+   "name_ar": "الدالي — استجابة المياه والإصحاح الطارئة",
+   "type": "project_site",
+   "state": "Sennar",
+   "state_ar": "سنار",
+   "locality": "Ad Dali",
+   "locality_ar": "الدالي",
+   "lat": 12.52671,
+   "lng": 33.43809,
+   "project": "proj-6",
+   "sectors": [
+    "wash"
+   ],
+   "precision": "admin_centroid",
+   "activities_en": "Cholera outbreak response: emergency water supply, hygiene promotion and sanitation.",
+   "activities_ar": "الاستجابة لتفشي الكوليرا: إمدادات مياه طارئة وتعزيز النظافة والإصحاح.",
+   "updated": "2025-11-30",
+   "published": true
+  }
+ ],
+ "users": [],
+ "messages": [],
+ "audit": []
+}
