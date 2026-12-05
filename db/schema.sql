@@ -1,7 +1,15 @@
 -- PANCARE institutional platform — PostgreSQL schema (13+ / Supabase compatible)
 -- Applied by `npm run db:migrate`. Safe to re-run: every statement is idempotent.
 
-create extension if not exists pgcrypto;
+-- gen_random_uuid() is core in PostgreSQL 13+, so no extension is required.
+-- pgcrypto is created only where it is available (older clusters).
+do $$
+begin
+  create extension if not exists pgcrypto;
+exception when others then
+  raise notice 'pgcrypto unavailable, using the built-in gen_random_uuid()';
+end
+$$;
 
 -- ---------------------------------------------------------------- content rows
 -- Every CMS resource (projects, albums, images, news, reports, partners,
