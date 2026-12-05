@@ -51,7 +51,7 @@ app.use((req, res, next) => {
     'Content-Security-Policy',
     [
       "default-src 'self'",
-      "img-src 'self' data: https://*.tile.openstreetmap.org https://unpkg.com blob:",
+      "img-src 'self' data: blob: https://*.tile.openstreetmap.org https://*.basemaps.cartocdn.com https://server.arcgisonline.com https://unpkg.com",
       "style-src 'self' 'unsafe-inline' https://unpkg.com",
       "script-src 'self' 'unsafe-inline' https://unpkg.com",
       "font-src 'self' data:",
