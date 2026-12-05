@@ -38,6 +38,7 @@
                   <td>
                     <% if (val === true) { %><span class="pill pill-on">yes</span>
                     <% } else if (val === false) { %><span class="pill pill-off">no</span>
+                    <% } else if (field === 'status') { %><span class="pill <%= val === 'published' ? 'pill-on' : (val === 'pending' ? 'pill-warn' : 'pill-off') %>"><%= val || 'draft' %></span>
                     <% } else if (field === 'album' || field === 'project') { %>
                       <%= val || '—' %>
                     <% } else { %><%= val === undefined || val === null || val === '' ? '—' : val %><% } %>
