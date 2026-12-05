@@ -1,0 +1,33 @@
+<%- include('partials/head') %>
+<%- include('partials/header') %>
+
+<article class="section">
+  <div class="wrap article">
+    <nav class="crumbs" aria-label="breadcrumb"><a href="/"><%= t('nav_home') %></a><span>/</span><a href="<%= basePath %>"><%= basePath === '/stories' ? t('nav_stories') : t('nav_news') %></a><span>/</span><span><%= L(post,'title') %></span></nav>
+    <span class="badge badge-soft"><%= post.type_label %></span>
+    <h1><%= L(post,'title') %></h1>
+    <p class="article-meta"><time datetime="<%= post.date %>"><%= post.date %></time> <% if (post.author) { %>· <%= post.author %><% } %></p>
+    <% if (post.cover) { %><img class="article-cover" src="<%= post.cover %>" alt="<%= L(post,'title') %>" loading="eager" decoding="async"><% } %>
+    <p class="lead"><%= L(post,'excerpt') %></p>
+    <div class="article-body">
+      <% (L(post,'body') || []).forEach(function(par){ %><p><%= par %></p><% }) %>
+    </div>
+
+    <% if (post.project_slug) { %>
+      <aside class="panel">
+        <h3><%= t('related_project') %></h3>
+        <a class="link-arrow" href="/projects/<%= post.project_slug %>"><%= post.project_title %></a>
+      </aside>
+    <% } %>
+
+    <% if (related.length) { %>
+      <h2><%= t('related_updates') %></h2>
+      <ul class="side-list">
+        <% related.forEach(function(r){ %><li><a href="<%= basePath %>/<%= r.slug %>"><strong><%= L(r,'title') %></strong><span><%= r.date %></span></a></li><% }) %>
+      </ul>
+    <% } %>
+    <p><button class="btn btn-sm btn-ghost" type="button" data-copy="<%= canonical %>"><%= t('copy_link') %></button></p>
+  </div>
+</article>
+
+<%- include('partials/footer') %>

@@ -1,0 +1,41 @@
+<%- include('partials/head') %>
+<%- include('partials/header') %>
+
+<div class="page-head">
+  <div class="wrap">
+    <nav class="crumbs" aria-label="breadcrumb"><a href="/"><%= t('nav_home') %></a><span>/</span><span><%= heading %></span></nav>
+    <h1><%= heading %></h1>
+    <p class="lead"><%= lead %></p>
+  </div>
+</div>
+
+<section class="section">
+  <div class="wrap">
+    <div class="chips chips-lg">
+      <a class="chip <%= !query.type ? 'active' : '' %>" href="<%= basePath %>"><%= t('all') %></a>
+      <% types.forEach(function(ty){ %>
+        <a class="chip <%= query.type === ty.key ? 'active' : '' %>" href="<%= basePath %>?type=<%= ty.key %>"><%= L(ty,'label') %></a>
+      <% }) %>
+    </div>
+
+    <div class="post-grid">
+      <% posts.forEach(function(n){ %>
+        <article class="post-card">
+          <a class="post-thumb" href="<%= basePath %>/<%= n.slug %>">
+            <% if (n.cover) { %><img src="<%= n.cover %>" alt="<%= L(n,'title') %>" loading="lazy" decoding="async"><% } %>
+            <span class="badge badge-soft"><%= n.type_label %></span>
+          </a>
+          <div class="post-body">
+            <time datetime="<%= n.date %>"><%= n.date %></time>
+            <h2><a href="<%= basePath %>/<%= n.slug %>"><%= L(n,'title') %></a></h2>
+            <p><%= L(n,'excerpt') %></p>
+            <a class="link-arrow" href="<%= basePath %>/<%= n.slug %>"><%= t('read_more') %></a>
+          </div>
+        </article>
+      <% }) %>
+    </div>
+    <% if (!posts.length) { %><p class="empty"><%= t('no_results') %></p><% } %>
+  </div>
+</section>
+
+<%- include('partials/footer') %>

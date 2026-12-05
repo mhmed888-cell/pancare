@@ -1,0 +1,34 @@
+<%- include('partials/head') %>
+<%- include('partials/header') %>
+
+<div class="page-head">
+  <div class="wrap">
+    <nav class="crumbs" aria-label="breadcrumb"><a href="/"><%= t('nav_home') %></a><span>/</span><span><%= t('nav_partners') %></span></nav>
+    <h1><%= t('partners_donors') %></h1>
+    <p class="lead"><%= t('partners_lead') %></p>
+  </div>
+</div>
+
+<section class="section">
+  <div class="wrap">
+    <div class="partner-grid">
+      <% partners.forEach(function(p){ %>
+        <article class="partner-card">
+          <div class="partner-mark"><%= p.abbr || L(p,'name').slice(0,6) %></div>
+          <h3><%= L(p,'name') %></h3>
+          <p class="muted small"><%= p.kind_label %></p>
+          <% if (p.project_count) { %>
+            <a class="link-arrow" href="/projects?donor=<%= encodeURIComponent(p.name_en) %>"><%= p.project_count %> <%= t('projects') %></a>
+          <% } %>
+        </article>
+      <% }) %>
+    </div>
+
+    <figure class="supplied-figure">
+      <img src="/media/partners-poster.jpg" alt="<%= t('partners_donors') %>" loading="lazy" decoding="async">
+      <figcaption><%= t('partners_poster_note') %></figcaption>
+    </figure>
+  </div>
+</section>
+
+<%- include('partials/footer') %>

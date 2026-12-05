@@ -1,0 +1,84 @@
+<%- include('partials/head') %>
+<%- include('partials/header') %>
+
+<div class="page-head page-head-map">
+  <div class="wrap">
+    <nav class="crumbs" aria-label="breadcrumb"><a href="/"><%= t('nav_home') %></a><span>/</span><span><%= t('nav_gis') %></span></nav>
+    <h1><%= t('gis_title') %></h1>
+    <p class="lead"><%= t('gis_lead') %></p>
+  </div>
+</div>
+
+<section class="gis-shell">
+  <div class="gis-sidebar" id="gisSidebar">
+    <div class="gis-block">
+      <label class="field">
+        <span><%= t('location_search') %></span>
+        <input type="search" id="gisSearch" placeholder="<%= t('location_search_ph') %>" autocomplete="off">
+      </label>
+      <ul class="search-results" id="gisSearchResults" hidden></ul>
+    </div>
+
+    <div class="gis-block">
+      <h3><%= t('layers') %></h3>
+      <label class="check"><input type="checkbox" data-layer="states" checked> <%= t('layer_states') %></label>
+      <label class="check"><input type="checkbox" data-layer="localities"> <%= t('layer_localities') %></label>
+      <label class="check"><input type="checkbox" data-layer="sites" checked> <%= t('layer_sites') %></label>
+      <label class="check"><input type="checkbox" data-layer="projects" checked> <%= t('layer_projects') %></label>
+      <label class="check"><input type="checkbox" data-layer="base"> <%= t('layer_satellite') %></label>
+      <label class="check"><input type="checkbox" data-layer="labels" checked> <%= t('layer_labels') %></label>
+    </div>
+
+    <div class="gis-block">
+      <h3><%= t('filters') %></h3>
+      <label class="field"><span><%= t('sector') %></span>
+        <select id="gisSector">
+          <option value=""><%= t('all') %></option>
+          <% sectors.forEach(function(s){ %><option value="<%= s.slug %>" <%= query.sector === s.slug ? 'selected' : '' %>><%= L(s,'title') %></option><% }) %>
+        </select>
+      </label>
+      <label class="field"><span><%= t('state') %></span>
+        <select id="gisState">
+          <option value=""><%= t('all') %></option>
+          <% states.forEach(function(s){ %><option value="<%= s %>"><%= s %></option><% }) %>
+        </select>
+      </label>
+      <label class="field"><span><%= t('site_type') %></span>
+        <select id="gisType">
+          <option value=""><%= t('all') %></option>
+          <% siteTypes.forEach(function(s){ %><option value="<%= s %>"><%= s %></option><% }) %>
+        </select>
+      </label>
+      <button class="btn btn-sm btn-ghost" id="gisReset" type="button"><%= t('reset') %></button>
+    </div>
+
+    <div class="gis-block">
+      <h3><%= t('tools') %></h3>
+      <div class="tool-row">
+        <button class="tool" id="toolMeasure" type="button" aria-pressed="false" title="<%= t('distance_measure') %>"><%= t('measure') %></button>
+        <button class="tool" id="toolFull" type="button" title="<%= t('fullscreen') %>"><%= t('fullscreen') %></button>
+        <button class="tool" id="toolLocate" type="button" title="<%= t('geolocate') %>"><%= t('locate') %></button>
+      </div>
+      <p class="tool-hint" id="toolHint" hidden></p>
+    </div>
+
+    <div class="gis-block">
+      <h3><%= t('analytics') %></h3>
+      <ul class="analytics" id="gisAnalytics"></ul>
+      <p class="muted small" id="gisCount"></p>
+    </div>
+  </div>
+
+  <div class="gis-main">
+    <div id="gisMap" class="map-canvas map-canvas-full" role="application" aria-label="<%= t('gis_title') %>"></div>
+    <div class="gis-detail" id="gisDetail" hidden>
+      <button class="gis-detail-close" id="gisDetailClose" type="button" aria-label="<%= t('close') %>">&times;</button>
+      <div id="gisDetailBody"></div>
+    </div>
+    <p class="map-note map-note-float"><%= t('attribution') %> · <a href="https://www.geoboundaries.org/" target="_blank" rel="noopener">geoBoundaries</a> (OCHA/IMWG, CC BY 3.0 IGO)</p>
+  </div>
+</section>
+
+<script type="application/json" id="gisData"><%- JSON.stringify({ sites: sites, localities: localities, statesGeo: '/geo/sudan-adm1.geojson', localitiesGeo: '/geo/sudan-adm2.geojson', projectFilter: query.project || '', focus: query.focus || '' }) %></script>
+
+<%- include('partials/footer', { pageScript: '/js/map.js', extraCss: 'https://unpkg.com/leaflet@1.9.4/dist/leaflet.css' }) %>
