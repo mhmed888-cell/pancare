@@ -79,7 +79,35 @@
   </div>
 </section>
 
-<script type="application/json" id="gisData"><%- JSON.stringify({ sites: sites, localities: localities, statesGeo: '/geo/sudan-adm1.geojson', localitiesGeo: '/geo/sudan-adm2.geojson', projectFilter: query.project || '', focus: query.focus || '' }) %></script>
+<%
+  var mapLabels = {
+    legend_sites: t('gis_legend_sites'),
+    legend_project: t('gis_legend_project'),
+    legend_office: t('gis_legend_office'),
+    legend_health: t('gis_legend_health'),
+    legend_boundary: t('gis_legend_boundary'),
+    state_adm1: t('gis_state_adm1'),
+    localities_presence: t('gis_localities_presence'),
+    boundary_unavailable: t('gis_boundary_unavailable'),
+    unspecified: t('gis_unspecified'),
+    mapped_sites: t('gis_mapped_sites'),
+    measure_start: t('gis_measure_start'),
+    measure_more: t('gis_measure_more'),
+    measure_result: t('gis_measure_result'),
+    geo_unsupported: t('gis_geo_unsupported'),
+    locating: t('gis_locating'),
+    my_location: t('gis_my_location'),
+    geo_denied: t('gis_geo_denied'),
+    locality: t('gis_locality'),
+    project: t('gis_project'),
+    sector: t('sector'),
+    coordinates: t('coordinates'),
+    updated: t('updated')
+  };
+  var typeLabels = {};
+  siteTypes.forEach(function (s) { typeLabels[s.value] = s.label; });
+%>
+<script type="application/json" id="gisData"><%- JSON.stringify({ sites: sites, localities: localities, labels: mapLabels, typeLabels: typeLabels, statesGeo: '/geo/sudan-adm1.geojson', localitiesGeo: '/geo/sudan-adm2.geojson', projectFilter: query.project || '', focus: query.focus || '' }) %></script>
 
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" defer></script>
 <script src="https://unpkg.com/leaflet.markercluster@1.5.3/dist/leaflet.markercluster.js" defer></script>
