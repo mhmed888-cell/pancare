@@ -1,0 +1,82 @@
+<%- include('../partials/head', { bodyClass: 'admin-page' }) %>
+<div class="adm-shell">
+  <%- include('nav') %>
+  <div class="adm-main">
+    <header class="adm-top">
+      <div>
+        <h1><%= t('admin_dashboard') %></h1>
+        <p class="muted">Signed in as <%= user && user.name %> &middot; <%= roleLabels && roleLabels[user && user.role] %></p>
+      </div>
+      <div class="adm-top-actions">
+        <% if (hasRole('editor')) { %><a class="btn btn-primary btn-sm" href="/admin/projects/new">New project</a><% } %>
+        <a class="btn btn-sm" href="/admin/images/new">Upload image</a>
+      </div>
+    </header>
+
+    <div class="adm-stats">
+      <% [['projects', counts.projects, 'Projects'], ['images', counts.images, 'Images'], ['albums', counts.albums, 'Albums'], ['news', counts.news, 'News & stories'], ['locations', counts.locations, 'GIS locations'], ['partners', counts.partners, 'Partners'], ['reports', counts.reports, 'Publications'], ['messages', counts.messages, 'Messages']].forEach(function(c){ %>
+        <a class="adm-stat" href="/admin/<%= c[0] %>">
+          <span class="n"><%= c[1] %></span>
+          <span class="l"><%= c[2] %></span>
+        </a>
+      <% }) %>
+    </div>
+
+    <div class="adm-cols">
+      <section class="card">
+        <h2>Programme overview</h2>
+        <ul class="kv">
+          <li><span>Projects</span><strong><%= stats.projects %></strong></li>
+          <li><span>States covered</span><strong><%= stats.states %></strong></li>
+          <li><span>GIS sites</span><strong><%= stats.sites %></strong></li>
+          <li><span>State offices</span><strong><%= stats.offices %></strong></li>
+          <li><span>Drafts</span><strong><%= counts.drafts %></strong></li>
+          <li><span>Unread messages</span><strong><%= counts.unread %></strong></li>
+        </ul>
+      </section>
+
+      <section class="card">
+        <h2>Recent activity</h2>
+        <% if (!recent.length) { %><p class="muted">No activity recorded yet.</p><% } else { %>
+          <ul class="adm-log">
+            <% recent.forEach(function(r){ %>
+              <li><strong><%= r.actor || r.user || 'system' %></strong> <%= r.action %> <span class="muted"><%= r.resource %></span> <small class="muted"><%= r.at || r.created_at || '' %></small></li>
+            <% }) %>
+          </ul>
+        <% } %>
+        <% if (hasRole('admin')) { %><a class="link" href="/admin/audit">Full activity log &rarr;</a><% } %>
+      </section>
+
+      <section class="card">
+        <h2>Latest messages</h2>
+        <% if (!latestMessages.length) { %><p class="muted">No contact messages yet.</p><% } else { %>
+          <ul class="adm-msgs">
+            <% latestMessages.forEach(function(m){ %>
+              <li>
+                <strong><%= m.name %></strong> <small class="muted"><%= m.email %></small>
+                <p><%= (m.message || '').slice(0, 140) %></p>
+              </li>
+            <% }) %>
+          </ul>
+        <% } %>
+        <% if (hasRole('content_manager')) { %><a class="link" href="/admin/messages">Open inbox &rarr;</a><% } %>
+      </section>
+
+      <section class="card">
+        <h2>Data backup</h2>
+        <p class="muted">The content store is a JSON document. Export it before major edits, and import it to restore or migrate content.</p>
+        <% if (hasRole('admin')) { %>
+          <p><a class="btn btn-sm" href="/admin/export.json">Download JSON export</a></p>
+          <form action="/admin/import" method="post" enctype="multipart/form-data" class="form form-inline">
+            <input type="hidden" name="csrf" value="<%= csrfToken %>">
+            <input type="file" name="file" accept="application/json,.json" required>
+            <button class="btn btn-sm" type="submit">Import</button>
+          </form>
+        <% } %>
+      </section>
+    </div>
+  </div>
+</div>
+<script src="/js/site.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,44 @@
+<%- include('../partials/head', { bodyClass: 'admin-page' }) %>
+<div class="adm-shell">
+  <%- include('nav') %>
+  <div class="adm-main">
+    <header class="adm-top">
+      <div>
+        <h1>Settings</h1>
+        <p class="muted">Organisation identity and contact details shown across the website.</p>
+      </div>
+      <div class="adm-top-actions"><a class="btn btn-sm" href="/" target="_blank" rel="noopener">View website &#8599;</a></div>
+    </header>
+
+    <% if (query.saved === '1') { %><div class="alert alert-ok" role="status">Settings saved.</div><% } %>
+
+    <form class="card form" method="post" action="/admin/settings">
+      <input type="hidden" name="csrf" value="<%= csrfToken %>">
+      <h2>Identity</h2>
+      <% [['name_en','Name (EN)'],['name_ar','Name (AR)'],['tagline_en','Tagline (EN)'],['tagline_ar','Tagline (AR)']].forEach(function(f){ %>
+        <div class="field"><label for="s-<%= f[0] %>"><%= f[1] %></label>
+          <input id="s-<%= f[0] %>" type="text" name="<%= f[0] %>" value="<%= (doc.settings.org && doc.settings.org[f[0]]) || '' %>"></div>
+      <% }) %>
+      <h2>Vision &amp; mission</h2>
+      <% [['vision_en','Vision (EN)'],['vision_ar','Vision (AR)'],['mission_en','Mission (EN)'],['mission_ar','Mission (AR)'],['hero_en','Homepage intro (EN)'],['hero_ar','Homepage intro (AR)']].forEach(function(f){ %>
+        <div class="field"><label for="s-<%= f[0] %>"><%= f[1] %></label>
+          <textarea id="s-<%= f[0] %>" name="<%= f[0] %>" rows="3"><%= (doc.settings.org && doc.settings.org[f[0]]) || '' %></textarea></div>
+      <% }) %>
+      <h2>Contact</h2>
+      <div class="field"><label for="s-email">Email</label>
+        <input id="s-email" type="email" name="email" value="<%= (doc.settings.org.contact && doc.settings.org.contact.email) || '' %>" dir="ltr"></div>
+      <div class="field"><label for="s-phone">Phone numbers (comma separated)</label>
+        <input id="s-phone" type="text" name="phone" value="<%= ((doc.settings.org.contact && doc.settings.org.contact.phones) || []).join(', ') %>" dir="ltr"></div>
+      <div class="form-actions"><button class="btn btn-primary" type="submit">Save settings</button></div>
+    </form>
+
+    <section class="card">
+      <h2>Storage</h2>
+      <p class="muted">Content is stored in a JSON document inside the container. On ephemeral hosting, use the JSON export after each editing session and import it to restore content after a redeploy.</p>
+      <p><a class="btn btn-sm" href="/admin/export.json">Download JSON export</a></p>
+    </section>
+  </div>
+</div>
+<script src="/js/site.js" defer></script>
+</body>
+</html>

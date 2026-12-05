@@ -1,0 +1,76 @@
+<%- include('../partials/head', { bodyClass: 'admin-page' }) %>
+<div class="adm-shell">
+  <%- include('nav') %>
+  <div class="adm-main">
+    <header class="adm-top">
+      <div>
+        <h1><%= isNew ? 'New' : 'Edit' %> &middot; <%= resourceLabels[resource] %></h1>
+        <p class="muted"><%= isNew ? 'Create a new record.' : ('Record ' + row.id) %></p>
+      </div>
+      <div class="adm-top-actions"><a class="btn btn-sm" href="/admin/<%= resource %>">Back to list</a></div>
+    </header>
+
+    <% if (error) { %><div class="alert alert-error" role="alert"><%= error %></div><% } %>
+
+    <form class="card form adm-form" method="post" action="<%= isNew ? '/admin/' + resource : '/admin/' + resource + '/' + row.id %>">
+      <input type="hidden" name="csrf" value="<%= csrfToken %>">
+      <% cfg.fields.forEach(function(f){ %>
+        <% var val = row[f.name]; %>
+        <% var label = f.label[lang] || f.label.en; %>
+        <div class="field field-<%= f.type %>">
+          <% if (f.type === 'checkbox') { %>
+            <% var checked = val === undefined ? (isNew && (f.name === 'published' || f.name === 'active')) : !!val; %>
+            <label class="check"><input type="checkbox" name="<%= f.name %>" <%= checked ? 'checked' : '' %>> <span><%= label %></span></label>
+          <% } else { %>
+            <label for="f-<%= f.name %>"><%= label %><% if (f.required) { %> <span class="req">*</span><% } %></label>
+            <% if (f.type === 'textarea') { %>
+              <textarea id="f-<%= f.name %>" name="<%= f.name %>" rows="<%= f.rows || 4 %>" <%= f.required ? 'required' : '' %>><%= val || '' %></textarea>
+            <% } else if (f.type === 'lines') { %>
+              <textarea id="f-<%= f.name %>" name="<%= f.name %>" rows="5" placeholder="One item per line"><%= Array.isArray(val) ? val.join('\n') : (val || '') %></textarea>
+            <% } else if (f.type === 'tags') { %>
+              <input id="f-<%= f.name %>" type="text" name="<%= f.name %>" value="<%= Array.isArray(val) ? val.join(', ') : (val || '') %>" placeholder="value, value, value">
+            <% } else if (f.type === 'select') { %>
+              <select id="f-<%= f.name %>" name="<%= f.name %>">
+                <% (f.options || []).forEach(function(o){ %>
+                  <option value="<%= o %>" <%= String(val || '') === o ? 'selected' : '' %>><%= o %></option>
+                <% }) %>
+              </select>
+            <% } else if (f.type === 'ref') { %>
+              <select id="f-<%= f.name %>" name="<%= f.name %>">
+                <option value="">— none —</option>
+                <% (refOptions(f.ref) || []).forEach(function(o){ %>
+                  <option value="<%= o.id %>" <%= val === o.id ? 'selected' : '' %>><%= o.label %></option>
+                <% }) %>
+              </select>
+            <% } else if (f.type === 'image') { %>
+              <div class="upload-row">
+                <input id="f-<%= f.name %>" type="text" name="<%= f.name %>" value="<%= val || '' %>" <%= f.required ? 'required' : '' %> placeholder="/uploads/… or https://…" dir="ltr">
+                <label class="btn btn-sm upload-btn">
+                  Upload
+                  <input type="file" data-upload-target="f-<%= f.name %>" accept="image/*,application/pdf" hidden>
+                </label>
+              </div>
+              <% if (val && String(val).match(/\.(png|jpe?g|webp|gif|svg)$/i)) { %><img class="thumb" src="<%= val %>" alt=""><% } %>
+            <% } else if (f.type === 'password') { %>
+              <input id="f-<%= f.name %>" type="password" name="<%= f.name %>" autocomplete="new-password" placeholder="••••••••">
+            <% } else { %>
+              <input id="f-<%= f.name %>" type="<%= f.type === 'date' ? 'date' : (f.type === 'number' ? 'number' : 'text') %>"
+                     <%= f.step ? 'step="' + f.step + '"' : '' %> name="<%= f.name %>" value="<%= val === undefined || val === null ? '' : val %>"
+                     <%= f.required ? 'required' : '' %> <%= f.type === 'number' || f.type === 'date' ? 'dir="ltr"' : '' %>>
+            <% } %>
+          <% } %>
+        </div>
+      <% }) %>
+      <div class="form-actions">
+        <button class="btn btn-primary" type="submit"><%= isNew ? 'Create' : 'Save changes' %></button>
+        <a class="btn btn-ghost" href="/admin/<%= resource %>">Cancel</a>
+        <% if (!hasRole('content_manager') && cfg.fields.some(function(f){ return f.name === 'published'; })) { %>
+          <span class="muted">Only content managers can publish records.</span>
+        <% } %>
+      </div>
+    </form>
+  </div>
+</div>
+<script src="/js/site.js" defer></script>
+</body>
+</html>

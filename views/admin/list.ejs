@@ -1,0 +1,70 @@
+<%- include('../partials/head', { bodyClass: 'admin-page' }) %>
+<div class="adm-shell">
+  <%- include('nav') %>
+  <div class="adm-main">
+    <header class="adm-top">
+      <div>
+        <h1><%= resourceLabels[resource] %></h1>
+        <p class="muted"><%= rows.length %> records<% if (cfg.readOnly) { %> &middot; read-only<% } %></p>
+      </div>
+      <div class="adm-top-actions">
+        <% if (!cfg.readOnly && hasRole(cfg.min)) { %>
+          <a class="btn btn-primary btn-sm" href="/admin/<%= resource %>/new">Add new</a>
+        <% } %>
+      </div>
+    </header>
+
+    <div class="card">
+      <div class="adm-toolbar">
+        <input type="search" id="admFilter" placeholder="Filter records…" aria-label="Filter records">
+      </div>
+      <% if (!rows.length) { %>
+        <p class="muted">Nothing here yet.</p>
+      <% } else { %>
+      <div class="table-wrap">
+        <table class="adm-table" id="admTable">
+          <thead>
+            <tr>
+              <% cfg.list.forEach(function(field){ %><th><%= field %></th><% }) %>
+              <th>id</th>
+              <th class="ta-end">Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            <% rows.forEach(function(row){ %>
+              <tr>
+                <% cfg.list.forEach(function(field){ %>
+                  <% var val = row[field]; %>
+                  <td>
+                    <% if (val === true) { %><span class="pill pill-on">yes</span>
+                    <% } else if (val === false) { %><span class="pill pill-off">no</span>
+                    <% } else if (field === 'album' || field === 'project') { %>
+                      <%= val || '—' %>
+                    <% } else { %><%= val === undefined || val === null || val === '' ? '—' : val %><% } %>
+                  </td>
+                <% }) %>
+                <td class="mono"><%= row.id %></td>
+                <td class="ta-end row-actions">
+                  <% if (!cfg.readOnly) { %><a class="btn btn-xs" href="/admin/<%= resource %>/<%= row.id %>/edit">Edit</a><% } %>
+                  <% if (resource === 'projects' && row.slug) { %><a class="btn btn-xs btn-ghost" href="/projects/<%= row.slug %>" target="_blank" rel="noopener">View</a><% } %>
+                  <% if (resource === 'news' && row.slug) { %><a class="btn btn-xs btn-ghost" href="/news/<%= row.slug %>" target="_blank" rel="noopener">View</a><% } %>
+                  <% if (resource === 'albums' && row.slug) { %><a class="btn btn-xs btn-ghost" href="/gallery/<%= row.slug %>" target="_blank" rel="noopener">View</a><% } %>
+                  <% if (hasRole(cfg.deleteMin)) { %>
+                    <form action="/admin/<%= resource %>/<%= row.id %>/delete" method="post" class="inline" data-confirm="Delete this record permanently?">
+                      <input type="hidden" name="csrf" value="<%= csrfToken %>">
+                      <button class="btn btn-xs btn-danger" type="submit">Delete</button>
+                    </form>
+                  <% } %>
+                </td>
+              </tr>
+            <% }) %>
+          </tbody>
+        </table>
+      </div>
+      <% } %>
+    </div>
+  </div>
+</div>
+<script src="/js/site.js" defer></script>
+</body>
+</html>
