@@ -406,7 +406,12 @@ const org = {
 
 const doc = {
   version: 1,
-  settings: { org, generated_at: new Date().toISOString(), source: 'PANCARE organizational profile' },
+  settings: {
+    org,
+    sector_list: sectors,
+    generated_at: new Date().toISOString(),
+    source: 'PANCARE organizational profile',
+  },
   projects: projectsOut,
   albums,
   images,

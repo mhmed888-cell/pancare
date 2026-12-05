@@ -1,0 +1,71 @@
+<header class="site-header" id="top">
+  <div class="topbar">
+    <div class="wrap topbar-in">
+      <span class="tb-item"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><%= L(org,'tagline') %></span>
+      <div class="tb-right">
+        <a class="tb-item" href="mailto:<%= org.contact && org.contact.email %>"><%= org.contact && org.contact.email %></a>
+        <a class="lang-switch" href="?lang=<%= otherLang %>" hreflang="<%= otherLang %>" aria-label="<%= t('lang_switch') %>"><%= otherLang === 'ar' ? 'العربية' : 'English' %></a>
+      </div>
+    </div>
+  </div>
+  <div class="wrap head-in">
+    <a class="brand" href="/" aria-label="PANCARE">
+      <img src="/media/logo-mark.png" alt="PANCARE" class="brand-logo" width="46" height="46">
+      <span class="brand-text">
+        <strong><%= L(org,'short') || 'PANCARE' %></strong>
+        <small><%= L(org,'name') %></small>
+      </span>
+    </a>
+    <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="primaryNav">
+      <span></span><span></span><span></span>
+      <span class="sr-only"><%= t('menu') %></span>
+    </button>
+    <nav class="primary" id="primaryNav" aria-label="<%= t('menu') %>">
+      <ul>
+        <li><a href="/" class="<%= path === '/' ? 'active' : '' %>"><%= t('nav_home') %></a></li>
+        <li class="has-sub">
+          <a href="/about" class="<%= path === '/about' ? 'active' : '' %>"><%= t('nav_about') %></a>
+          <ul class="sub">
+            <li><a href="/about"><%= t('vision') %> &amp; <%= t('mission') %></a></li>
+            <li><a href="/about#governance"><%= t('governance') %></a></li>
+            <li><a href="/about#principles"><%= t('principles') %></a></li>
+            <li><a href="/about#networks"><%= t('networks') %></a></li>
+          </ul>
+        </li>
+        <li class="has-sub">
+          <a href="/sectors" class="<%= path.indexOf('/sectors') === 0 ? 'active' : '' %>"><%= t('nav_work') %></a>
+          <ul class="sub">
+            <% (settings.sector_list || []).slice(0,9).forEach(function(s){ %>
+              <li><a href="/sectors/<%= s.slug %>"><%= s['title_' + lang] || s.title_en %></a></li>
+            <% }) %>
+          </ul>
+        </li>
+        <li><a href="/projects" class="<%= path.indexOf('/projects') === 0 ? 'active' : '' %>"><%= t('nav_projects') %></a></li>
+        <li><a href="/gis" class="<%= path === '/gis' ? 'active' : '' %>"><%= t('nav_gis') %></a></li>
+        <li><a href="/gallery" class="<%= path.indexOf('/gallery') === 0 ? 'active' : '' %>"><%= t('nav_gallery') %></a></li>
+        <li class="has-sub">
+          <a href="/news" class="<%= path.indexOf('/news') === 0 || path.indexOf('/stories') === 0 || path === '/publications' || path === '/partners' ? 'active' : '' %>"><%= t('nav_news') %></a>
+          <ul class="sub">
+            <li><a href="/news"><%= t('nav_news') %></a></li>
+            <li><a href="/stories"><%= t('nav_stories') %></a></li>
+            <li><a href="/publications"><%= t('nav_publications') %></a></li>
+            <li><a href="/partners"><%= t('nav_partners') %></a></li>
+          </ul>
+        </li>
+        <li><a href="/contact" class="<%= path === '/contact' ? 'active' : '' %>"><%= t('nav_contact') %></a></li>
+      </ul>
+      <div class="nav-actions">
+        <form class="nav-search" action="/search" method="get" role="search">
+          <input type="search" name="q" placeholder="<%= t('search_placeholder') %>" aria-label="<%= t('search') %>" value="<%= query && query.q ? query.q : '' %>">
+          <button type="submit" aria-label="<%= t('search') %>"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></button>
+        </form>
+        <% if (user) { %>
+          <a class="btn btn-sm btn-ghost" href="/admin"><%= t('admin_dashboard') %></a>
+        <% } else { %>
+          <a class="btn btn-sm btn-ghost" href="/admin/login"><%= t('nav_admin') %></a>
+        <% } %>
+      </div>
+    </nav>
+  </div>
+</header>
+<main id="main">

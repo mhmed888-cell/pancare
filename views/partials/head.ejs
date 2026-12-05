@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html lang="<%= lang %>" dir="<%= dir %>">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title><%= title ? title + ' | PANCARE' : 'PANCARE' %></title>
+<meta name="description" content="<%= L(org,'mission') ? L(org,'mission').slice(0,150) : 'Pan Health Care Organization (PANCARE) — humanitarian health, nutrition, WASH and protection programmes across Sudan.' %>">
+<meta property="og:title" content="<%= title || 'PANCARE' %>">
+<meta property="og:type" content="website">
+<meta property="og:image" content="/media/logo-mark.png">
+<link rel="icon" href="/img/logo-mark.png" type="image/png">
+<link rel="stylesheet" href="/css/site.css">
+<% if (typeof extraCss !== 'undefined' && extraCss) { %><link rel="stylesheet" href="<%= extraCss %>"><% } %>
+</head>
+<body class="<%= typeof bodyClass !== 'undefined' ? bodyClass : '' %>">
+<a class="skip" href="#main"><%= t('skip') %></a>

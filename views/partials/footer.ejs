@@ -1,0 +1,51 @@
+</main>
+<footer class="site-footer">
+  <div class="wrap foot-grid">
+    <div>
+      <div class="brand foot-brand">
+        <img src="/media/logo-mark.png" alt="PANCARE" width="40" height="40">
+        <span class="brand-text"><strong><%= L(org,'short') %></strong><small><%= L(org,'name') %></small></span>
+      </div>
+      <p class="foot-legal"><%= L(org,'legal') %></p>
+      <p class="foot-contact">
+        <a href="mailto:<%= org.contact && org.contact.email %>"><%= org.contact && org.contact.email %></a><br>
+        <% ((org.contact && org.contact.phones) || []).forEach(function(p){ %><a href="tel:<%= p.replace(/\s/g,'') %>" dir="ltr"><%= p %></a> <% }) %>
+      </p>
+    </div>
+    <div>
+      <h4><%= t('quick_links') %></h4>
+      <ul class="foot-links">
+        <li><a href="/about"><%= t('nav_about') %></a></li>
+        <li><a href="/sectors"><%= t('nav_work') %></a></li>
+        <li><a href="/projects"><%= t('nav_projects') %></a></li>
+        <li><a href="/gis"><%= t('nav_gis') %></a></li>
+        <li><a href="/gallery"><%= t('nav_gallery') %></a></li>
+      </ul>
+    </div>
+    <div>
+      <h4><%= t('nav_publications') %></h4>
+      <ul class="foot-links">
+        <li><a href="/news"><%= t('nav_news') %></a></li>
+        <li><a href="/stories"><%= t('nav_stories') %></a></li>
+        <li><a href="/publications"><%= t('nav_publications') %></a></li>
+        <li><a href="/partners"><%= t('nav_partners') %></a></li>
+        <li><a href="/contact"><%= t('nav_contact') %></a></li>
+      </ul>
+    </div>
+    <div>
+      <h4><%= t('office_hq') %></h4>
+      <p><%= L(org.contact || {}, 'address') %></p>
+      <p class="foot-meta"><%= t('website') %>: <span dir="ltr"><%= org.contact && org.contact.website %></span></p>
+      <p class="foot-meta"><%= t('social') %>: <span dir="ltr"><%= org.contact && org.contact.social %></span></p>
+      <a class="btn btn-sm" href="/contact"><%= t('nav_contact') %></a>
+    </div>
+  </div>
+  <div class="wrap foot-base">
+    <span>&copy; <%= year %> <%= L(org,'name') %>. <%= t('footer_rights') %></span>
+    <span class="foot-map-credit"><%= t('attribution') %></span>
+  </div>
+</footer>
+<script src="/js/site.js" defer></script>
+<% if (typeof pageScript !== 'undefined' && pageScript) { %><script src="<%= pageScript %>" defer></script><% } %>
+</body>
+</html>
