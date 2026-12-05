@@ -439,10 +439,15 @@ function uploadDir() {
   return store.UPLOAD_DIR;
 }
 
-function saveUpload(file) {
+async function saveUpload(file) {
   if (!file || !file.size) return null;
   const name = Date.now().toString(36) + '-' + crypto.randomBytes(6).toString('hex') + (EXT[file.mimetype] || '.bin');
+  // Disk keeps serving fast; the media table makes the file survive a
+  // redeploy, when the container filesystem is recreated.
   fs.writeFileSync(path.join(uploadDir(), name), file.buffer);
+  if (store.db.enabled) {
+    await store.db.saveMedia({ filename: name, mime: file.mimetype, size: file.size, body: file.buffer });
+  }
   return '/uploads/' + name;
 }
 
@@ -476,7 +481,7 @@ app.get('/admin/login', (req, res) => {
   res.render('admin/login', { title: res.locals.t('admin_login'), error: null, next: req.query.next || '/admin' });
 });
 
-app.post('/admin/login', (req, res) => {
+app.post('/admin/login', async (req, res) => {
   const { email, password, next } = req.body || {};
   const user = auth.authenticate(email, password);
   if (!user) {
@@ -486,15 +491,15 @@ app.post('/admin/login', (req, res) => {
       next: next || '/admin',
     });
   }
-  const token = auth.createSession(user);
-  store.audit(user.email, 'login', 'session', user.id);
+  const token = await auth.createSession(user);
+  await store.audit(user.email, 'login', 'session', user.id);
   res.cookie('pc_sid', token, { httpOnly: true, sameSite: 'lax', maxAge: 1000 * 60 * 60 * 12, secure: req.secure });
   const target = typeof next === 'string' && next.startsWith('/admin') ? next : '/admin';
   res.redirect(target);
 });
 
-app.post('/admin/logout', auth.checkCsrf, (req, res) => {
-  auth.destroySession(req.sessionToken);
+app.post('/admin/logout', auth.checkCsrf, async (req, res) => {
+  await auth.destroySession(req.sessionToken);
   res.clearCookie('pc_sid');
   res.redirect('/');
 });
@@ -504,7 +509,7 @@ app.get('/admin/setup', (req, res) => {
   res.render('admin/setup', { title: res.locals.t('admin_setup_title'), error: null });
 });
 
-app.post('/admin/setup', (req, res) => {
+app.post('/admin/setup', async (req, res) => {
   if (store.all('users').length > 0) return res.redirect('/admin/login');
   const { name, email, password, confirm } = req.body || {};
   const fail = (msg) =>
@@ -513,9 +518,9 @@ app.post('/admin/setup', (req, res) => {
   if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) return fail(res.locals.t('contact_err'));
   if (String(password).length < 8) return fail('Password must be at least 8 characters.');
   if (password !== confirm) return fail('Passwords do not match.');
-  const user = auth.createUser({ name, email, password, role: 'super_admin' });
-  store.audit(user.email, 'create', 'users', user.id);
-  const token = auth.createSession(user);
+  const user = await auth.createUser({ name, email, password, role: 'super_admin' });
+  await store.audit(user.email, 'create', 'users', user.id);
+  const token = await auth.createSession(user);
   res.cookie('pc_sid', token, { httpOnly: true, sameSite: 'lax', maxAge: 1000 * 60 * 60 * 12, secure: req.secure });
   res.redirect('/admin');
 });
@@ -587,11 +592,11 @@ app.post('/admin/review/:resource/:id/:decision', auth.checkCsrf, auth.requireRo
   res.redirect('/admin/review');
 });
 
-app.post('/admin/upload', upload.single('file'), (req, res) => {
+app.post('/admin/upload', upload.single('file'), async (req, res) => {
   if (!req.user) return res.status(401).json({ error: 'auth' });
   if (!auth.hasRole(req.user, 'editor')) return res.status(403).json({ error: 'role' });
   try {
-    const url = saveUpload(req.file);
+    const url = await saveUpload(req.file);
     if (!url) return res.status(400).json({ error: 'no file' });
     res.json({ url });
   } catch (err) {
