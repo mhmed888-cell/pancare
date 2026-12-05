@@ -40,13 +40,13 @@
       <label class="field"><span><%= t('state') %></span>
         <select id="gisState">
           <option value=""><%= t('all') %></option>
-          <% states.forEach(function(s){ %><option value="<%= s %>"><%= s %></option><% }) %>
+          <% states.forEach(function(s){ %><option value="<%= s.name %>" <%= query.state === s.name ? 'selected' : '' %>><%= L(s,'name') %> (<%= s.count %>)</option><% }) %>
         </select>
       </label>
       <label class="field"><span><%= t('site_type') %></span>
         <select id="gisType">
           <option value=""><%= t('all') %></option>
-          <% siteTypes.forEach(function(s){ %><option value="<%= s %>"><%= s %></option><% }) %>
+          <% siteTypes.forEach(function(s){ %><option value="<%= s.value %>" <%= query.type === s.value ? 'selected' : '' %>><%= s.label %></option><% }) %>
         </select>
       </label>
       <button class="btn btn-sm btn-ghost" id="gisReset" type="button"><%= t('reset') %></button>
