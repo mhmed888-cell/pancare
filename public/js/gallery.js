@@ -77,12 +77,14 @@
     lastFocus = document.activeElement;
     render(i);
     box.hidden = false;
+    box.classList.add('open');
     document.body.classList.add('lb-open');
     btnClose.focus();
   }
 
   function close() {
     box.hidden = true;
+    box.classList.remove('open');
     document.body.classList.remove('lb-open');
     img.removeAttribute('src');
     if (lastFocus && lastFocus.focus) lastFocus.focus();
