@@ -109,7 +109,7 @@
 %>
 <script type="application/json" id="gisData"><%- JSON.stringify({ sites: sites, localities: localities, labels: mapLabels, typeLabels: typeLabels, statesGeo: '/geo/sudan-adm1.geojson', localitiesGeo: '/geo/sudan-adm2.geojson', projectFilter: query.project || '', focus: query.focus || '' }) %></script>
 
-<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" defer></script>
-<script src="https://unpkg.com/leaflet.markercluster@1.5.3/dist/leaflet.markercluster.js" defer></script>
-<link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.css">
-<%- include('partials/footer', { pageScript: '/js/map.js', extraCss: 'https://unpkg.com/leaflet@1.9.4/dist/leaflet.css' }) %>
+<script src="/vendor/leaflet/leaflet.js" defer></script>
+<script src="/vendor/leaflet-markercluster/leaflet.markercluster.js" defer></script>
+<link rel="stylesheet" href="/vendor/leaflet-markercluster/MarkerCluster.css">
+<%- include('partials/footer', { pageScript: '/js/map.js', extraCss: '/vendor/leaflet/leaflet.css' }) %>
